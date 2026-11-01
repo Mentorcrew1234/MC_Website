@@ -147,6 +147,18 @@ router.post('/', contactLimiter, async (req, res) => {
 
 // GET /api/contact  (simple listing, useful for an internal dashboard later)
 router.get('/', async (req, res) => {
+  const adminKey = process.env.ADMIN_API_KEY;
+  const authHeader = req.headers.authorization;
+  const bearerKey = authHeader && authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : null;
+  const providedKey = req.headers['x-admin-key'] || bearerKey;
+
+  // Strict check: If ADMIN_API_KEY is not configured or provided key does not match, deny public access
+  if (!adminKey || !providedKey || providedKey !== adminKey) {
+    return res.status(403).json({
+      success: false,
+      message: 'Forbidden: Admin access required',
+    });
+  }
   try {
     const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
     const limit = Math.min(parseInt(req.query.limit, 10) || 20, 100);

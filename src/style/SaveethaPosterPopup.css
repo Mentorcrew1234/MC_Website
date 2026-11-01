@@ -1,0 +1,160 @@
+/* Saveetha Full-Screen Promotional Poster Popup Styles */
+
+.saveetha-poster-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 100000;
+  background: rgba(3, 9, 20, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 3vw, 36px);
+  box-sizing: border-box;
+  animation: saveethaOverlayFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 1;
+  transition: opacity 0.2s ease-out;
+}
+
+.saveetha-poster-overlay.is-closing {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Close button - circular, upper-right corner of the overlay */
+.saveetha-poster-close-btn {
+  position: absolute;
+  top: max(20px, env(safe-area-inset-top, 20px));
+  right: max(20px, env(safe-area-inset-right, 20px));
+  z-index: 100002;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.saveetha-poster-close-btn:hover {
+  background: rgba(30, 41, 59, 0.98);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #38bdf8;
+  transform: scale(1.08) rotate(90deg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 16px rgba(56, 189, 248, 0.35);
+}
+
+.saveetha-poster-close-btn:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+  border-color: #38bdf8;
+}
+
+.saveetha-poster-close-btn:active {
+  transform: scale(0.95) rotate(90deg);
+}
+
+/* Poster container - centered horizontally and vertically */
+.saveetha-poster-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: min(92vw, 980px);
+  max-height: min(88dvh, 88vh);
+  animation: saveethaPosterScaleIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+  cursor: default;
+}
+
+/* Poster image - complete presentation, contained, high quality */
+.saveetha-poster-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(88dvh, 88vh);
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 
+    0 25px 60px -12px rgba(0, 0, 0, 0.88),
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 0 35px rgba(8, 120, 232, 0.18);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Smooth Entrance Animations */
+@keyframes saveethaOverlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes saveethaPosterScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.93) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Mobile responsive refinements */
+@media (max-width: 768px) {
+  .saveetha-poster-overlay {
+    padding: 12px;
+  }
+
+  .saveetha-poster-close-btn {
+    top: max(14px, env(safe-area-inset-top, 14px));
+    right: max(14px, env(safe-area-inset-right, 14px));
+    width: 44px;
+    height: 44px;
+  }
+
+  .saveetha-poster-container {
+    max-width: 96vw;
+    max-height: calc(100dvh - 72px);
+  }
+
+  .saveetha-poster-img {
+    max-height: calc(100dvh - 72px);
+    border-radius: 10px;
+  }
+}
+
+/* Accessibility: respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .saveetha-poster-overlay {
+    animation: none;
+    transition: none;
+  }
+  .saveetha-poster-container {
+    animation: none;
+    transform: none;
+  }
+  .saveetha-poster-close-btn {
+    transition: none;
+  }
+  .saveetha-poster-close-btn:hover {
+    transform: none;
+  }
+}

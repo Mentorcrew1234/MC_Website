@@ -1,0 +1,217 @@
+/* ==========================================================================
+   MENTORCREW — MAXIMIZED ONE-SCREEN MISSION & VISION LAYOUT
+   Desktop layout: 55–60% width for left video, 40–45% for Mission & Vision
+   Max-width expanded to 1500px, removed restrictive constraints
+   Background: Signature MentorCrew #deecf6 light blue
+   ========================================================================== */
+
+/* Page Base */
+.vm-single-screen-root {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 76px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #deecf6;
+  background-image: linear-gradient(180deg, #edf5fa 0%, #deecf6 50%, #e9f2f9 100%);
+  padding-top: clamp(76px, 8vh, 88px);
+  padding-bottom: clamp(1.25rem, 3vh, 2rem);
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* Main Container — Desktop 58% Video / 42% Content Grid */
+.vm-main-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(1.75rem, 2.6vw, 2.5rem);
+  width: 100%;
+  max-width: 1500px;
+  margin-inline: auto;
+  padding: 0 clamp(1.25rem, 3.2vw, 3rem);
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   LEFT COLUMN: DART VIDEO (MAXIMIZED 55–60% WIDTH)
+   ========================================================================== */
+.vm-video-column {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vm-video-card {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 20px 48px rgba(11, 31, 58, 0.15),
+              0 4px 14px rgba(11, 31, 58, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.vm-video-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 56px rgba(11, 31, 58, 0.2),
+              0 6px 18px rgba(11, 31, 58, 0.09);
+}
+
+.vm-video-element {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+/* ==========================================================================
+   RIGHT COLUMN: STACKED ORIGINAL MISSION & VISION (40–45% WIDTH)
+   ========================================================================== */
+.vm-text-column {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 2vw, 1.85rem);
+  width: 100%;
+  min-width: 0;
+  justify-content: center;
+}
+
+.vm-editorial-block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.vm-editorial-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.vm-icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.12), rgba(0, 188, 212, 0.15));
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0284c7;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.1);
+  flex-shrink: 0;
+}
+
+.vm-editorial-title {
+  font-size: clamp(1.3rem, 1.55vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #0b1f3a;
+  margin: 0;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.vm-editorial-divider {
+  height: 2px;
+  width: 125px;
+  background: linear-gradient(90deg, #0284c7 0%, rgba(2, 132, 199, 0.2) 80%, transparent 100%);
+  margin: 0.55rem 0 0.8rem;
+  border-radius: 2px;
+}
+
+.vm-editorial-desc {
+  font-size: clamp(0.92rem, 0.98vw, 1.02rem);
+  line-height: 1.66;
+  color: #334155;
+  margin: 0;
+  font-weight: 450;
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .vm-main-container {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .vm-single-screen-root {
+    min-height: auto;
+    padding-top: 96px;
+    padding-bottom: 3rem;
+  }
+
+  .vm-main-container {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .vm-video-column {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .vm-text-column {
+    gap: 1.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .vm-single-screen-root {
+    padding-top: 86px;
+    padding-bottom: 2.25rem;
+  }
+
+  .vm-main-container {
+    padding: 0 1.25rem;
+    gap: 1.75rem;
+  }
+
+  .vm-video-card {
+    border-radius: 14px;
+  }
+
+  .vm-editorial-title {
+    font-size: 1.25rem;
+  }
+
+  .vm-editorial-desc {
+    font-size: 0.92rem;
+    line-height: 1.62;
+  }
+
+  .vm-icon-box {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .vm-video-card {
+    transition: none !important;
+  }
+  .vm-video-card:hover {
+    transform: none !important;
+  }
+}

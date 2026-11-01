@@ -21,8 +21,8 @@
 //   'Something Else',
 // ];
 
-// // Base URL for the contact API. Override via REACT_APP_API_BASE_URL in
-// // production builds (e.g. set it in .env.production).
+// 
+// 
 // const API_BASE_URL = 'http://localhost:5000';
 
 // // Mirrors the visible/onClose pattern already used by <Login />, so it can
@@ -540,9 +540,18 @@ const HELP_OPTIONS = [
   'Something Else',
 ];
 
-// Base URL for the contact API. Override via REACT_APP_API_BASE_URL in
-// production builds (e.g. set it in .env.production).
-const API_BASE_URL = 'http://localhost:5000';
+
+
+
+// Base URL for the contact API. Configured via VITE_API_BASE_URL.
+// Defaults to 'http://localhost:5000' during development if not explicitly configured,
+// or '' (relative path) for production / same-origin proxy deployments.
+const RAW_API_BASE = import.meta.env.VITE_API_BASE_URL;
+const API_BASE_URL = (
+  typeof RAW_API_BASE === 'string' && RAW_API_BASE.trim() !== ''
+    ? RAW_API_BASE.trim()
+    : (import.meta.env.DEV ? 'http://localhost:5000' : '')
+).replace(/\/+$/, '');
 
 // Mirrors the visible/onClose pattern already used by <Login />, so it can
 // be dropped into App.js the same way.

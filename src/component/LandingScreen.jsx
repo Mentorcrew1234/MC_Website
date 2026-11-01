@@ -709,13 +709,98 @@
 
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import {
   FileText, Layout, Smartphone, Palette,
-  Eye, Flame, ChevronLeft, ChevronRight, ArrowRight
+  Eye, Flame, ChevronLeft, ChevronRight, ArrowRight,
+  CheckCircle2, Sparkles, Layers,
+  GraduationCap, TrendingUp, Users
 } from 'lucide-react';
 import "../style/Landing.css";
 import CountUp from './CountUp';
+import HeroHeadline from './HeroHeadline';
+import RotatingText from './RotatingText';
+import AboutHeadline from './AboutHeadline';
 
+// Three structured product showcases (placeholder concepts)
+const productShowcases = [
+  {
+    id: 'product-01',
+    number: '01',
+    icon: GraduationCap,
+    badge: '',
+    title: 'Courses and Services',
+    category: 'Enterprise LMS Suite',
+    description:
+      'Build industry-ready talent through structured technical education, practical training, and expert mentorship. MentorCrew bridges the gap between academic knowledge and the skills employers expect.',
+    bullets: [
+      'Industry-aligned technical and professional courses',
+      'Hands-on projects and practical skill development',
+      'Mentor-led learning and career guidance',
+    ],
+    ctaText: 'Explore Courses',
+    ctaLink: 'https://lnd.mentorcrew.co/',
+    layout: 'image-left',
+    image: '/cources and services.png',
+    alt: 'MentorCrew Courses and Services Platform',
+  },
+  {
+    id: 'product-02',
+    number: '02',
+    icon: TrendingUp,
+    badge: '',
+    title: 'L & D',
+    category: 'Talent Intelligence',
+    description:
+      'Help organizations build stronger teams through targeted upskilling, competency development, and measurable learning outcomes. Align employee capabilities with evolving business and technology needs.',
+    bullets: [
+      'Workforce skill-gap identification and competency assessment',
+      'Customized employee training and upskilling programs',
+      'Learning progress tracking and performance insights',
+    ],
+    ctaText: 'Explore L&D Solutions',
+    ctaLink: '/products',
+    layout: 'content-left',
+    image: '/l&D image.png',
+    alt: 'MentorCrew Learning and Development Solutions',
+  },
+  {
+    id: 'product-03',
+    number: '03',
+    icon: Users,
+    badge: '',
+    title: 'Staffing',
+    category: 'Deployment Hub',
+    description:
+      'Connect organizations with capable, opportunity-ready talent. MentorCrew brings skills development, candidate assessment, and talent matching together to help businesses meet their workforce requirements.',
+    bullets: [
+      'Skills-based candidate screening and talent evaluation',
+      'Talent matching aligned with role requirements',
+      'Workforce placement and ongoing professional development',
+    ],
+    ctaText: 'Find Talent',
+    ctaLink: 'https://tecruit.co/',
+    layout: 'image-left',
+    image: '/staffing.png',
+    alt: 'MentorCrew Staffing and Talent Matching Platform',
+  },
+];
+
+// Product visual showcase card with actual platform images
+const ProductVisualImage = ({ product }) => {
+  return (
+    <div className="product-visual-card">
+      <div className="product-image-container">
+        <img
+          src={product.image}
+          alt={product.alt || product.title}
+          className="product-showcase-img"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  );
+};
 // Replace these values with verified MentorCrew statistics.
 const sessions = 10;
 const STUDENTS_ENROLLED = 500;
@@ -780,12 +865,18 @@ const ModernLandingPage = ({ entranceStage = 'completed', onVideoStarted }) => {
   const [gliderStyle, setGliderStyle] = useState({ transform: 'translateX(0px)', width: 0, opacity: 0 });
   const [activeStoryPart, setActiveStoryPart] = useState('about');
   const aboutRef = useRef(null);
+  const flywheelRef = useRef(null);
+  const productsRef = useRef(null);
+  const productRowRefs = useRef([]);
   const missionRef = useRef(null);
   const orbRef = useRef(null);
   const visionRef = useRef(null);
   const mvSectionRef = useRef(null);
 
-  const [aboutVisible, setAboutVisible] = useState(false);
+  const [aboutVisible, setAboutVisible] = useState(true);
+  const [flywheelVisible, setFlywheelVisible] = useState(false);
+  const [productsVisible, setProductsVisible] = useState(true);
+  const [visibleProductRows, setVisibleProductRows] = useState([false, false, false]);
   const [missionVisible, setMissionVisible] = useState(false);
   const [orbVisible, setOrbVisible] = useState(false);
   const [visionVisible, setVisionVisible] = useState(false);
@@ -827,7 +918,7 @@ const ModernLandingPage = ({ entranceStage = 'completed', onVideoStarted }) => {
     const timer = setTimeout(updateGlider, 100);
     window.addEventListener('resize', updateGlider);
     if (document.fonts?.ready) {
-      document.fonts.ready.then(updateGlider).catch(() => {});
+      document.fonts.ready.then(updateGlider).catch(() => { });
     }
     return () => {
       window.removeEventListener('resize', updateGlider);
@@ -835,13 +926,7 @@ const ModernLandingPage = ({ entranceStage = 'completed', onVideoStarted }) => {
     };
   }, [updateGlider]);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrollY(window.scrollY);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+
 
   // Synchronize Learn -> Develop -> Grow with actual video playback position
   useEffect(() => {
@@ -889,6 +974,8 @@ const ModernLandingPage = ({ entranceStage = 'completed', onVideoStarted }) => {
     const handleIntersect = (entries) => {
       entries.forEach((entry) => {
         const isTargetAbout = entry.target === aboutRef.current;
+        const isTargetFlywheel = entry.target === flywheelRef.current;
+        const isTargetProducts = entry.target === productsRef.current;
         const isTargetMvSection = entry.target === mvSectionRef.current;
         const isTargetMission = entry.target === missionRef.current;
         const isTargetOrb = entry.target === orbRef.current;
@@ -901,6 +988,11 @@ const ModernLandingPage = ({ entranceStage = 'completed', onVideoStarted }) => {
           if (isTargetAbout) {
             setAboutVisible(true);
             setActiveStoryPart('about');
+          } else if (isTargetFlywheel) {
+            setFlywheelVisible(true);
+            setActiveStoryPart('flywheel');
+          } else if (isTargetProducts) {
+            setProductsVisible(true);
           } else if (isTargetMvSection || isTargetMission || isTargetOrb || isTargetVision) {
             setMvVisible(true);
             setMissionVisible(true);
@@ -919,9 +1011,14 @@ const ModernLandingPage = ({ entranceStage = 'completed', onVideoStarted }) => {
             setLoveSectionVisible(true);
           }
         } else {
-          // Replay entrance animations when scrolled out of view
+          // Replay entrance animations when scrolled out of view for other sections
+          // Keep rendered sections visible once reached to prevent blank voids
           if (isTargetAbout) {
             setAboutVisible(false);
+          } else if (isTargetFlywheel) {
+            setFlywheelVisible(false);
+          } else if (isTargetProducts) {
+            setProductsVisible(false);
           } else if (isTargetMvSection || isTargetMission || isTargetOrb || isTargetVision) {
             setMvVisible(false);
             setMissionVisible(false);
@@ -939,6 +1036,8 @@ const ModernLandingPage = ({ entranceStage = 'completed', onVideoStarted }) => {
     const observer = new IntersectionObserver(handleIntersect, observerOptions);
 
     if (aboutRef.current) observer.observe(aboutRef.current);
+    if (flywheelRef.current) observer.observe(flywheelRef.current);
+    if (productsRef.current) observer.observe(productsRef.current);
     if (mvSectionRef.current) observer.observe(mvSectionRef.current);
     if (missionRef.current) observer.observe(missionRef.current);
     if (orbRef.current) observer.observe(orbRef.current);
@@ -947,8 +1046,65 @@ const ModernLandingPage = ({ entranceStage = 'completed', onVideoStarted }) => {
     if (statsRef.current) observer.observe(statsRef.current);
     if (loveSectionRef.current) observer.observe(loveSectionRef.current);
 
+    // Dedicated IntersectionObserver for product showcase cards
+    let productObserver = null;
+    const getProductCards = () => {
+      const cards = new Set([
+        ...Array.from(document.querySelectorAll('.product-showcase-card, .product-showcase-row')),
+        ...productRowRefs.current.filter(Boolean),
+      ]);
+      return Array.from(cards);
+    };
+    const domProductCards = getProductCards();
+
+    if ('IntersectionObserver' in window) {
+      productObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const el = entry.target;
+            const cardIdx = el.getAttribute('data-card-index') || el.getAttribute('data-row-index');
+            const idx = cardIdx !== null ? parseInt(cardIdx, 10) : -1;
+
+            if (entry.isIntersecting) {
+              el.classList.add('is-visible');
+              if (idx !== -1) {
+                setVisibleProductRows((prev) => {
+                  if (prev[idx]) return prev;
+                  const next = [...prev];
+                  next[idx] = true;
+                  return next;
+                });
+              }
+            } else {
+              el.classList.remove('is-visible');
+              if (idx !== -1) {
+                setVisibleProductRows((prev) => {
+                  if (!prev[idx]) return prev;
+                  const next = [...prev];
+                  next[idx] = false;
+                  return next;
+                });
+              }
+            }
+          });
+        },
+        {
+          root: null,
+          rootMargin: '0px 0px -40px 0px',
+          threshold: 0.1,
+        }
+      );
+
+      domProductCards.forEach((card) => productObserver.observe(card));
+    } else {
+      // Direct visibility fallback if IntersectionObserver is unsupported
+      domProductCards.forEach((card) => card.classList.add('is-visible'));
+      setVisibleProductRows([true, true, true]);
+    }
+
     return () => {
       observer.disconnect();
+      if (productObserver) productObserver.disconnect();
     };
   }, []);
 
@@ -1005,313 +1161,253 @@ const ModernLandingPage = ({ entranceStage = 'completed', onVideoStarted }) => {
     <div className="modern-landing">
       <section className="hero-section">
 
-  <video
-    ref={videoRef}
-    src="/videoMC.mp4"
-    loop
-    muted
-    playsInline
-    preload="auto"
-    className="hero-video"
-  >
-    <source src="/videoMC.mp4" type="video/mp4" />
-  </video>
+        <video
+          ref={videoRef}
+          src="/videoMC.mp4"
+          loop
+          muted
+          playsInline
+          preload="auto"
+          className="hero-video"
+        >
+          <source src="/videoMC.mp4" type="video/mp4" />
+        </video>
 
-  <div className="hero-overlay" />
+        <div className="hero-overlay" />
 
-  <div className={`hero-content-transparent ${
-    entranceStage === 'waiting'
-      ? 'hero-entrance-waiting'
-      : entranceStage === 'animating'
-      ? 'hero-entrance-animating'
-      : 'hero-entrance-done'
-  }`}>
+        <div className={`hero-content-transparent ${entranceStage === 'waiting'
+            ? 'hero-entrance-waiting'
+            : entranceStage === 'animating'
+              ? 'hero-entrance-animating'
+              : 'hero-entrance-done'
+          }`}>
 
-    {/* Learn → Develop → Grow */}
-    <h1 className="hero-journey" ref={journeyContainerRef}>
-      <span className="hero-journey-glider" style={gliderStyle} />
+          {/* Learn → Develop → Grow */}
+          <h1 className="hero-journey" ref={journeyContainerRef}>
+            <span className="hero-journey-glider" style={gliderStyle} />
 
-      {stages.map((stage, i) => (
-        <React.Fragment key={stage.label}>
+            {stages.map((stage, i) => (
+              <React.Fragment key={stage.label}>
 
-          <span
-            ref={(el) => (stageRefs.current[i] = el)}
-            className={`hero-stage-item ${activeStage === i ? 'active' : ''}`}
+                <span
+                  ref={(el) => (stageRefs.current[i] = el)}
+                  className={`hero-stage-item ${activeStage === i ? 'active' : ''}`}
+                >
+                  {stage.label}
+                </span>
+
+                {i < stages.length - 1 && (
+                  <ArrowRight
+                    size={28}
+                    className={`arrow-animate ${activeStage === i ? 'active' : ''
+                      }`}
+                  />
+                )}
+
+              </React.Fragment>
+            ))}
+
+          </h1>
+
+          {/* Tagline */}
+          <HeroHeadline />
+          {/* CTA */}
+          <a
+            href="#about-mentorcrew"
+            onClick={(e) => {
+              e.preventDefault();
+              const el = document.getElementById('about-mentorcrew') || aboutRef.current;
+              if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+              }
+            }}
+            className="hero-explore-btn"
           >
-            {stage.label}
-          </span>
+            <span>Explore Our Solutions</span>
+            <ArrowRight size={20} />
+          </a>
 
-          {i < stages.length - 1 && (
-            <ArrowRight
-              size={28}
-              className={`arrow-animate ${
-                activeStage === i ? 'active' : ''
-              }`}
-            />
-          )}
-
-        </React.Fragment>
-      ))}
-
-    </h1>
-
-    {/* Tagline */}
-    <p className="hero-tagline">
-      "Striving to create an ecosystem of limitless possibilities"
-    </p>
-    {/* CTA */}
-    <a
-      href="#about-mentorcrew"
-      onClick={(e) => {
-        e.preventDefault();
-        const el = document.getElementById('about-mentorcrew') || aboutRef.current;
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-        }
-      }}
-      className="hero-explore-btn"
-    >
-      <span>Explore Our Solutions</span>
-      <ArrowRight size={20} />
-    </a>
-
-  </div>
-
-</section>
-
-      {/* MentorCrew Story Section: About, Mission & Vision */}
-      <section className="mentorcrew-story-section">
-        <div className="story-section-bg-glow" />
-
-        {/* ABOUT MENTORCREW OPEN SECTION (FULL WIDTH, 2-COLUMN: STORY ON LEFT + LARGE FLYWHEEL ON RIGHT) */}
-        <div className="section-container story-about-wrapper" id="about-mentorcrew">
-          <div
-            className={`story-about-container story-reveal-about ${aboutVisible ? 'is-visible' : ''}`}
-            ref={aboutRef}
-          >
-            <div className="story-about-split-layout">
-              {/* LEFT COLUMN: ABOUT STORY & THREE P's (~45%) */}
-              <div className={`story-about-content-col ${aboutVisible ? 'is-visible' : ''}`}>
-                <div className={`story-about-text-content ${aboutVisible ? 'is-visible' : ''}`}>
-                  <div className="story-about-header">
-                    <span className="story-eyebrow">ABOUT MENTORCREW</span>
-                    <h2 className="story-main-heading">
-                      Building the workforce <span className="text-gradient">of tomorrow.</span>
-                    </h2>
-                  </div>
-                  <p className="story-about-text">
-                    MentorCrew envisions what India envisions for its current and future workforce - Addressing the Employability Gap and building a qualified and sustainable workforce to meet global demands. MentorCrew endeavors to contribute to this collective vision with its refreshing ideas, proven and improved pedagogical practices and championing innovative and practical approaches to skill development. We at MentorCrew strongly believe that scalability and agility in our solutions can receive a positive stimulus effect by building and leveraging IT tools and digital platforms.
-                  </p>
-                </div>
-                {/* Visual transition arrow pointing to the next section */}
-                <div className={`story-arrow-transition-wrap ${aboutVisible ? 'is-visible' : ''}`}>
-                  <div className="story-arrow-transition-float">
-                    <img
-                      src="/arrow.png"
-                      alt="Visual transition to next section"
-                      className="story-transition-arrow-img"
-                      loading="lazy"
-                    />
-                  </div>
-                </div>
-
-                {/* People / Purpose / Progress Row */}
-                <div className={`story-three-p-row ${aboutVisible ? 'is-visible' : ''}`}>
-                  <div className="story-three-p-item">
-                    <span className="story-three-p-label"></span>
-                    <span className="story-three-p-title">
-                      
-                      <br />
-                    
-                    </span>
-                  </div>
-                  <div className="story-three-p-item">
-                    <span className="story-three-p-label"></span>
-                    <span className="story-three-p-title">
-                      
-                      <br />
-                      
-                    </span>
-                  </div>
-                  <div className="story-three-p-item">
-                    <span className="story-three-p-label"></span>
-                    <span className="story-three-p-title">
-                   
-                      <br />
-                     
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* RIGHT COLUMN: LARGE DOMINANT FLYWHEEL VISUAL (~55%) */}
-              <div className={`story-about-visual-col ${aboutVisible ? 'is-visible' : ''}`}>
-                <div className="story-flywheel-hero-wrap">
-                  <div className="story-flywheel-graphic-container">
-                    <video
-                      src="/perfect_flywheel.mp4"
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      className="story-flywheel-img-hero"
-                      aria-label="MentorCrew Ecosystem Flywheel - Learning & Development, Staffing, Products HR & L&D"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-           
-
-            {/* Preserved underlying video, base wheel, and arrow assets in codebase */}
-            <div className="story-arrow-preserved-asset" style={{ display: 'none' }} aria-hidden="true">
-              <video src="/perfect_flywheel.mp4" muted playsInline />
-              <img src="/wheel.png" alt="Flywheel Reference" />
-              <img src="/arrow.png" alt="Growth Arrow" />
-            </div>
-          </div>
         </div>
 
-        {/* MISSION & VISION SECTION: LARGE CINEMATIC VIDEO (LEFT) + EDITORIAL MISSION & VISION (RIGHT) */}
-        <div
-          className={`section-container story-main-trio-container ${mvVisible ? 'is-visible' : ''}`}
-          ref={mvSectionRef}
-        >
-          {/* LEFT: LARGE CINEMATIC VIDEO (~54%) */}
-          <div
-            className={`story-mv-video-col ${mvVisible ? 'is-visible' : ''}`}
-            ref={orbRef}
-          >
-            <div className="story-mv-video-card">
+      </section>
+
+      {/* SECTION 1: ABOUT MENTORCREW (TEXT ONLY — STANDALONE & CENTERED) */}
+      <section className="standalone-about-section" id="about-mentorcrew" ref={aboutRef}>
+        <div className="standalone-about-container">
+          <span className="standalone-about-eyebrow">ABOUT MENTORCREW</span>
+          <AboutHeadline />
+          <p className="standalone-about-desc">
+            MentorCrew envisions what India envisions for its current and future workforce - Addressing the Employability Gap and building a qualified and sustainable workforce to meet global demands. MentorCrew endeavors to contribute to this collective vision with its refreshing ideas, proven and improved pedagogical practices and championing innovative and practical approaches to skill development. We at MentorCrew strongly believe that scalability and agility in our solutions can receive a positive stimulus effect by building and leveraging IT tools and digital platforms.
+          </p>
+        </div>
+      </section>
+
+      {/* SECTION 2: FLYWHEEL + ABOUT CONTENT (TWO COLUMNS) */}
+      <section className="flywheel-about-section" id="flywheel-about" ref={flywheelRef}>
+        <div className="flywheel-about-container">
+          {/* LEFT COLUMN: LARGE FLYWHEEL (~55-60% WIDTH) */}
+          <div className={`flywheel-about-visual-col ${flywheelVisible ? 'is-revealed' : ''}`}>
+            <div className="flywheel-about-video-wrap">
               <video
-                src="/mission.mp4"
+                src="/perfect_flywheel.mp4"
                 autoPlay
                 loop
                 muted
                 playsInline
-                className="story-mv-video"
-                aria-label="MentorCrew Mission Video"
+                className="flywheel-about-video"
+                aria-label="MentorCrew Business Flywheel"
               />
             </div>
           </div>
 
-          {/* RIGHT: EDITORIAL MISSION + VISION CONTENT (~46%) */}
-          <div className={`story-mv-content-col ${mvVisible ? 'is-visible' : ''}`}>
-            {/* MISSION */}
-            <div
-              className={`story-editorial-block story-reveal-mission ${mvVisible ? 'is-visible' : ''}`}
-              ref={missionRef}
-            >
-              <div className="story-editorial-header">
-                <div className="story-act-icon-wrap">
-                  <Flame size={20} />
-                </div>
-                <h3 className="story-editorial-title">MISSION</h3>
-              </div>
-              <div className="story-editorial-divider" />
-              <p className="story-editorial-desc">
-                A dynamic, vibrant, value-based organization that is committed to deliver learning and counsel of the highest excellence to prepare students and professionals for career readiness and successfully leverage entrepreneurial avenues/opportunities. MentorCrew is astute in spotting lacunae and opportunity in addressing the skill gaps and promoting continuous learning & development for workforce and businesses alike, now and for the future.
-              </p>
-            </div>
-
-            {/* VISION */}
-            <div
-              className={`story-editorial-block story-reveal-vision ${mvVisible ? 'is-visible' : ''}`}
-              ref={visionRef}
-            >
-              <div className="story-editorial-header">
-                <div className="story-act-icon-wrap">
-                  <Eye size={20} />
-                </div>
-                <h3 className="story-editorial-title">VISION</h3>
-              </div>
-              <div className="story-editorial-divider" />
-              <p className="story-editorial-desc">
-                Educate, Empower and Inspire to build a truly transformational, self-sufficient and valuable Human capital and thereby achieve holistic and equitable socio-economic development.
-              </p>
-            </div>
+          {/* RIGHT COLUMN: REPEATED ABOUT CONTENT (~40-45% WIDTH) */}
+          <div className={`flywheel-about-content-col ${flywheelVisible ? 'is-revealed' : ''}`}>
+            <span className="flywheel-about-eyebrow">ABOUT MENTORCREW</span>
+            <AboutHeadline className="flywheel-about-heading" />
+            <p className="flywheel-about-desc">
+              MentorCrew envisions what India envisions for its current and future workforce - Addressing the Employability Gap and building a qualified and sustainable workforce to meet global demands. MentorCrew endeavors to contribute to this collective vision with its refreshing ideas, proven and improved pedagogical practices and championing innovative and practical approaches to skill development. We at MentorCrew strongly believe that scalability and agility in our solutions can receive a positive stimulus effect by building and leveraging IT tools and digital platforms.
+            </p>
           </div>
         </div>
       </section>
-      {/* "Why Choose MentorCrew?" (PACE) Section - Temporarily Disabled (Preserved for future restoration) */}
-      {/* 
-      <section className="pace-section" id="why-choose-mentorcrew" ref={paceRef}>
-        <div className="section-container">
-          <h2 className={`section-title pace-reveal-title ${paceVisible ? 'is-visible' : ''}`}>
-            Why Choose <span className="text-gradient">MentorCrew?</span>
+
+      {/* SECTION 3: BUSINESS ECOSYSTEM (STANDALONE SECTION AFTER FLYWHEEL) */}
+      <section className="business-ecosystem-section" id="business-ecosystem">
+        <div className="business-ecosystem-container">
+          <span className="business-ecosystem-eyebrow">
+            <Layers size={14} style={{ marginRight: '6px' }} />
+            BUSINESS ECOSYSTEM
+          </span>
+          <h2 className="business-ecosystem-heading">
+            Integrated Solutions for <span className="text-gradient">Next-Gen Talent</span>
           </h2>
-          <p className={`section-subtitle pace-reveal-subtitle ${paceVisible ? 'is-visible' : ''}`}>
-            We promise <strong>PACE</strong> in our trainings - Experience excellence through our comprehensive training methodology
+          <p className="business-ecosystem-desc">
+            Modular platforms and intelligence suites built to empower educators, institutions, and modern enterprises.
           </p>
-
-          <div className="pace-grid">
-            {[
-              {
-                letter: 'P',
-                video: '/letter-p.mp4',
-                title: 'Personalized Focus',
-                desc: 'Tailored learning paths designed specifically for your unique career goals and learning style',
-                gradient: 'linear-gradient(135deg, #2196F3, #00BCD4)'
-              },
-              {
-                letter: 'A',
-                video: '/letter-a.mp4',
-                title: 'Applied Learning',
-                desc: 'Hands-on practical experience with real-world projects and industry-relevant case studies',
-                gradient: 'linear-gradient(135deg, #3F51B5, #2196F3)'
-              },
-              {
-                letter: 'C',
-                video: '/letter-c.mp4',
-                title: 'Career Assistance',
-                desc: 'Comprehensive support including resume building, interview preparation, and job placement',
-                gradient: 'linear-gradient(135deg, #9C27B0, #3F51B5)'
-              },
-              {
-                letter: 'E',
-                video: '/letter-e.mp4',
-                title: 'Extended Query Assistance',
-                desc: 'Continuous mentorship and support even after course completion for long-term success',
-                gradient: 'linear-gradient(135deg, #E91E63, #9C27B0)'
-              }
-            ].map((item, i) => (
-              <div
-                key={i}
-                className={`pace-card pace-reveal-card pace-card-delay-${i} ${
-                  paceVisible ? 'is-visible' : ''
-                }`}
-              >
-                <div className="pace-icon" style={{ background: item.gradient }}>
-                  <video
-                    src={item.video}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    style={{ width: "80px", height: "80px", borderRadius: "50%" }}
-                  />
-                </div>
-                <h3 className="pace-card-title">{item.title}</h3>
-                <p className="pace-card-desc">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-
         </div>
       </section>
-      */}
 
-      {/* Services Section - Temporarily Disabled (Preserved for future restoration) */}
-      {/* <TrainingCards /> */}
+      {/* 4. PRODUCTS ECOSYSTEM — THREE ALTERNATING PRODUCT SHOWCASES */}
+      <section className="products-showcase-section" id="products-showcase" ref={productsRef}>
+        <div className="products-rows-container">
+          {productShowcases.map((product, idx) => {
+            const isImageLeft = product.layout === 'image-left';
+            const isRowVisible = visibleProductRows[idx];
+            // Alternating entrance direction: Product 1 & 3 from left, Product 2 from right
+            const directionClass = idx % 2 === 0 ? 'from-left' : 'from-right';
 
-      {/* Statistics Section: Our Impact */}
-      <section className="stats-ribbon-section" ref={statsRef}>
+            return (
+              <article
+                key={product.id}
+                data-row-index={idx}
+                ref={(el) => (productRowRefs.current[idx] = el)}
+                className={`product-showcase-row ${isImageLeft ? 'product-row-image-left' : 'product-row-content-left'
+                  } ${directionClass} ${isRowVisible ? 'is-visible' : ''}`}
+              >
+                {isImageLeft ? (
+                  <>
+                    <div className="product-visual-col">
+                      <ProductVisualImage product={product} />
+                    </div>
+                    <div className="product-content-col">
+                      {product.badge?.trim() && (
+                        <div className="product-badge">
+                          {product.badge}
+                        </div>
+                      )}
+                      <h3 className="product-title">
+                        <span className="product-title-icon-badge">
+                          <product.icon size={22} />
+                        </span>
+                        <span>{product.title}</span>
+                      </h3>
+                      <p className="product-description">{product.description}</p>
+                      <ul className="product-bullets-list">
+                        {product.bullets.map((bullet, bIdx) => (
+                          <li key={bIdx} className="product-bullet-item">
+                            <CheckCircle2 size={16} className="product-bullet-icon" />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="product-cta-wrap">
+                        {product.ctaLink.startsWith('http') ? (
+                          <a href={product.ctaLink} target="_blank" rel="noopener noreferrer" className="product-cta-button">
+                            <span>{product.ctaText}</span>
+                            <ArrowRight size={16} />
+                          </a>
+                        ) : (
+                          <Link to={product.ctaLink} className="product-cta-button">
+                            <span>{product.ctaText}</span>
+                            <ArrowRight size={16} />
+                          </Link>
+                        )}
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="product-content-col">
+                      {product.badge?.trim() && (
+                        <div className="product-badge">
+                          {product.badge}
+                        </div>
+                      )}
+                      <h3 className="product-title">
+                        <span className="product-title-icon-badge">
+                          <product.icon size={22} />
+                        </span>
+                        <span>{product.title}</span>
+                      </h3>
+                      <p className="product-description">{product.description}</p>
+                      <ul className="product-bullets-list">
+                        {product.bullets.map((bullet, bIdx) => (
+                          <li key={bIdx} className="product-bullet-item">
+                            <CheckCircle2 size={16} className="product-bullet-icon" />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="product-cta-wrap">
+                        {product.ctaLink.startsWith('http') ? (
+                          <a href={product.ctaLink} target="_blank" rel="noopener noreferrer" className="product-cta-button">
+                            <span>{product.ctaText}</span>
+                            <ArrowRight size={16} />
+                          </a>
+                        ) : (
+                          <Link to={product.ctaLink} className="product-cta-button">
+                            <span>{product.ctaText}</span>
+                            <ArrowRight size={16} />
+                          </Link>
+                        )}
+                      </div>
+                    </div>
+                    <div className="product-visual-col">
+                      <ProductVisualImage product={product} />
+                    </div>
+                  </>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 5. OUR IMPACT (RESTORED STATS SECTION) */}
+      <section className="stats-ribbon-section" id="our-impact" ref={statsRef}>
         <div className="section-container">
           <div className={`stats-header stats-reveal-header ${statsVisible ? 'is-visible' : ''}`}>
             <span className="stats-badge">Our Impact</span>
-            <h2 className="stats-title">
-              Experience. Learning. Opportunity. <span className="text-gradient">Growth.</span>
+            <h2 className="stats-title" aria-label="Experience Learning Opportunity Growth">
+              <span className="sr-only">Experience+ Learning Opportunity Growth</span>
+              <RotatingText
+                texts={['Experience', 'Learning', 'Opportunity', 'Growth']}
+                rotationInterval={2500}
+                staggerDuration={0.025}
+                staggerFrom="last"
+                mainClassName="stats-rotating-container"
+                elementLevelClassName="stats-rotating-word"
+              />
             </h2>
           </div>
 
@@ -1319,9 +1415,8 @@ const ModernLandingPage = ({ entranceStage = 'completed', onVideoStarted }) => {
             {stats.map((stat, index) => (
               <div
                 key={index}
-                className={`stat-ribbon-card stats-reveal-card stats-card-delay-${index} ${
-                  statsVisible ? 'is-visible' : ''
-                }`}
+                className={`stat-ribbon-card stats-reveal-card stats-card-delay-${index} ${statsVisible ? 'is-visible' : ''
+                  }`}
               >
                 <div className="stat-ribbon-accent" />
                 <div className="stat-number-wrapper">
@@ -1344,7 +1439,8 @@ const ModernLandingPage = ({ entranceStage = 'completed', onVideoStarted }) => {
         </div>
       </section>
 
-      <section className="love-section" ref={loveSectionRef}>
+      {/* 6. WHY WE LOVE WHAT WE DO (RESTORED TESTIMONIAL VIDEO CAROUSEL) */}
+      <section className="love-section" id="why-we-love" ref={loveSectionRef}>
         <h2 className={`love-title love-reveal-title ${loveSectionVisible ? 'is-visible' : 'is-hidden'}`}>
           Why we{" "}
           <span
@@ -1436,61 +1532,16 @@ const ModernLandingPage = ({ entranceStage = 'completed', onVideoStarted }) => {
             ))}
           </div>
         </div>
-
-        {/* Storytelling / Content / Technology / Creativity cards - Temporarily Disabled (Preserved for future restoration) */}
-        {false && (
-          <div className={`cards-grid-wrapper love-reveal-cards ${loveSectionVisible ? 'is-visible' : 'is-hidden'}`}>
-            <div className="cards-grid animated-scroll">
-              {[
-                { id: 'storytelling', icon: FileText, title: 'Storytelling', desc: 'Memorable stories of your success & work that customers would remember and narrate.' },
-                { id: 'content', icon: Layout, title: 'Content', desc: 'Relevant, appropriate & contextual content for effective communication.' },
-                { id: 'technology', icon: Smartphone, title: 'Technology', desc: 'Innovative technical solutions that enhance your digital presence and user experience.' },
-                { id: 'creativity', icon: Palette, title: 'Creativity', desc: 'Unique and imaginative approaches that help your brand stand out in a crowded marketplace.' }
-              ].map(card => (
-                <div
-                  key={card.id}
-                  onClick={() => setActiveCard(card.id)}
-                  className={`feature-card ${activeCard === card.id ? 'active' : ''}`}
-                >
-                  <div className="card-content">
-                    <div className="card-icon">
-                      <card.icon size={28} />
-                    </div>
-                    <div className="card-text">
-                      <h3 className="feature-card-title">{card.title}</h3>
-                      <p className="card-desc">{card.desc}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-              
-              {/* Duplicate cards for seamless loop */}
-              {[
-                { id: 'storytelling-2', icon: FileText, title: 'Storytelling', desc: 'Memorable stories of your success & work that customers would remember and narrate.' },
-                { id: 'content-2', icon: Layout, title: 'Content', desc: 'Relevant, appropriate & contextual content for effective communication.' },
-                { id: 'technology-2', icon: Smartphone, title: 'Technology', desc: 'Innovative technical solutions that enhance your digital presence and user experience.' },
-                { id: 'creativity-2', icon: Palette, title: 'Creativity', desc: 'Unique and imaginative approaches that help your brand stand out in a crowded marketplace.' }
-              ].map(card => (
-                <div
-                  key={card.id}
-                  onClick={() => setActiveCard(card.id.replace('-2', ''))}
-                  className={`feature-card ${activeCard === card.id.replace('-2', '') ? 'active' : ''}`}
-                >
-                  <div className="card-content">
-                    <div className="card-icon">
-                      <card.icon size={28} />
-                    </div>
-                    <div className="card-text">
-                      <h3 className="feature-card-title">{card.title}</h3>
-                      <p className="card-desc">{card.desc}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
       </section>
+
+      {/* Secondary / Archive Sections - Preserved for future restoration */}
+      {/* 
+      <section className="pace-section" id="why-choose-mentorcrew" ref={paceRef}>
+        <div className="section-container">
+          ...
+        </div>
+      </section>
+      */}
     </div>
   );
 };

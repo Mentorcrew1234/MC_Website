@@ -74,6 +74,7 @@
 // import Chatbot from './component/chatbot';
 // import Header from './component/Header';
 // import WhatsAppButton from './component/WhatsAppButton';
+import FloatingGlassArrow from './component/FloatingGlassArrow';
 
 // const { Content } = Layout;
 
@@ -133,6 +134,7 @@ import { Layout } from "antd";
 import ModernLandingPage from "./component/LandingScreen";
 import Footer from "./component/Footer";
 import About from "./component/About";
+import VisionMissionPage from "./component/VisionMissionPage";
 import TrainingCards from "./component/Service";
 import Login from "./screens/Login";
 import ProductScreen from "./screens/Products";
@@ -141,6 +143,7 @@ import Header from './component/Header';
 import WhatsAppButton from './component/WhatsAppButton';
 import TalkToUs from './component/TalkToUs';
 import WorkshopLandingPage from './screens/WorkshopLandingPage';
+import SaveethaPosterPopup from './component/SaveethaPosterPopup';
 
 const { Content } = Layout;
 
@@ -149,6 +152,7 @@ const AppContent = () => {
   const location = useLocation();
   const isHomePage = location.pathname === '/';
   const isWorkshopPage = location.pathname.startsWith('/workshop');
+  const isVisionMissionPage = location.pathname === '/vision-mission' || location.pathname === '/about';
   const hasCompletedInitialEntrance = useRef(false);
 
   // On initial homepage load, UI elements wait in 'waiting' state for 2.0s while hero video plays immediately.
@@ -224,7 +228,8 @@ const AppContent = () => {
               />
             }
           />
-          <Route path="/about" element={<About />} />
+          <Route path="/about" element={<VisionMissionPage />} />
+          <Route path="/vision-mission" element={<VisionMissionPage />} />
           {/* Services Section temporarily disabled - preserved for future restoration: */}
           {/* <Route path="/services" element={<TrainingCards />} /> */}
           <Route path="/products" element={<ProductScreen />} />
@@ -234,7 +239,9 @@ const AppContent = () => {
 
       <Footer />
       {/* <Chatbot /> */}
-      {!isWorkshopPage && <WhatsAppButton />}
+      {!isWorkshopPage && !isVisionMissionPage && <FloatingGlassArrow />}
+      {!isWorkshopPage && !isVisionMissionPage && <WhatsAppButton />}
+      <SaveethaPosterPopup />
     </Layout>
   );
 };

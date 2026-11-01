@@ -389,7 +389,7 @@
 // //               </button>
 // //               <button
 // //                 className="nav-link"
-// //                 onClick={() => handleExternalNavigate('https://www.techruit.co/')}
+// //                 onClick={() => handleExternalNavigate('https://tecruit.co/')}
 // //               >
 // //                 Staffing
 // //               </button>
@@ -411,7 +411,7 @@
 
 // const NAV_ITEMS = [
 //   { key: 'lnd', label: 'L&D', type: 'external', href: 'https://lnd.mentorcrew.co/' },
-//   { key: 'staffing', label: 'Staffing', type: 'external', href: 'https://www.techruit.co/' },
+//   { key: 'staffing', label: 'Staffing', type: 'external', href: 'https://tecruit.co/' },
 //   { key: 'products', label: 'Products', type: 'internal', path: '/products' },
 // ];
 
@@ -432,7 +432,7 @@
 //   // whichever nav item was last clicked. External items never count as
 //   // active since clicking them doesn't navigate away from this page.
 //   const activeIndex = NAV_ITEMS.findIndex(
-//     (item) => item.type === 'internal' && item.path === currentPath
+//     (item) => item.type === 'internal' && (currentPath === '/products' ? item.key === 'products' : item.path === currentPath)
 //   );
 //   const resolvedActive = activeIndex === -1 ? null : activeIndex;
 
@@ -782,7 +782,7 @@ import { gsap } from 'gsap';
 
 const NAV_ITEMS = [
   { key: 'lnd', label: 'L&D', type: 'external', href: 'https://lnd.mentorcrew.co/' },
-  { key: 'staffing', label: 'Staffing', type: 'external', href: 'https://www.techruit.co/' },
+  { key: 'staffing', label: 'Staffing', type: 'external', href: 'https://tecruit.co/' },
   { key: 'products', label: 'Products', type: 'internal', path: '/products' },
 ];
 
@@ -796,7 +796,7 @@ const Header = ({ onNavigate, onTalkToUs, currentPath = '/', entranceStage = 'co
   const [headerHovered, setHeaderHovered] = useState(false);
 
   const defaultActiveIndex = NAV_ITEMS.findIndex(
-    (item) => item.type === 'internal' && item.path === currentPath
+    (item) => item.type === 'internal' && (currentPath === '/products' ? item.key === 'products' : item.path === currentPath)
   );
   const [activeItemIndex, setActiveItemIndex] = useState(
     defaultActiveIndex !== -1 ? defaultActiveIndex : null
@@ -812,7 +812,7 @@ const Header = ({ onNavigate, onTalkToUs, currentPath = '/', entranceStage = 'co
   // Sync activeItemIndex with internal route if currentPath changes
   useEffect(() => {
     const idx = NAV_ITEMS.findIndex(
-      (item) => item.type === 'internal' && item.path === currentPath
+      (item) => item.type === 'internal' && (currentPath === '/products' ? item.key === 'products' : item.path === currentPath)
     );
     if (idx !== -1) {
       setActiveItemIndex(idx);

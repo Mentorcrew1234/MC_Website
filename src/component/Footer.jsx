@@ -1,5 +1,5 @@
-import React, { useState, useRef, useCallback, useEffect } from 'react';
-import { Row, Col, Tooltip, Divider } from 'antd';
+import { useState } from 'react';
+import { Row, Col, Tooltip, Divider, Modal } from 'antd';
 import {
   EnvironmentOutlined,
   PhoneOutlined,
@@ -8,8 +8,7 @@ import {
   YoutubeOutlined,
   InstagramOutlined,
   HomeOutlined,
-  InfoCircleOutlined,
-  CustomerServiceOutlined,
+  EyeOutlined,
   FileTextOutlined,
   SafetyOutlined,
   SyncOutlined,
@@ -19,47 +18,7 @@ import { Link } from 'react-router-dom';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-  const [isHovered, setIsHovered] = useState(false);
-  const [footerVisible, setFooterVisible] = useState(false);
-  const footerRef = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setFooterVisible(true);
-        } else {
-          // Reset on exit so animation replays on re-entry!
-          setFooterVisible(false);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    if (footerRef.current) {
-      observer.observe(footerRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
-  const handlePointerMove = useCallback((e) => {
-    if (!footerRef.current) return;
-    const rect = footerRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    footerRef.current.style.setProperty('--mouse-x', `${x}px`);
-    footerRef.current.style.setProperty('--mouse-y', `${y}px`);
-  }, []);
-
-  const handlePointerEnter = useCallback((e) => {
-    setIsHovered(true);
-    handlePointerMove(e);
-  }, [handlePointerMove]);
-
-  const handlePointerLeave = useCallback(() => {
-    setIsHovered(false);
-  }, []);
+  const [activeModal, setActiveModal] = useState(null);
 
   const policyContent = {
     terms: {
@@ -101,7 +60,7 @@ Your Rights:
 - Opt-out of marketing communications`,
     },
     refund: {
-      title: 'Refund & Cancellation Policy',
+      title: 'Refund & Return Policy',
       content: `MentorCrew aims to provide high-quality learning experiences.
 
 Refund Policy:
@@ -118,337 +77,456 @@ Important Notes:
   };
 
   const linkStyle = {
-    color: 'rgba(255,255,255,0.65)',
+    color: 'rgba(255, 255, 255, 0.65)',
     textDecoration: 'none',
     fontSize: '14px',
+    transition: 'color 0.2s ease',
+    background: 'none',
+    border: 'none',
+    padding: 0,
+    cursor: 'pointer',
+    fontFamily: 'inherit',
+    textAlign: 'left',
   };
 
   const rowItemStyle = {
     marginBottom: '14px',
     display: 'flex',
     alignItems: 'center',
-    gap: '10px',
+    gap: '12px',
   };
 
   const iconWrapStyle = {
     width: '30px',
     height: '30px',
-    borderRadius: '8px',
-    background: 'rgba(24,144,255,0.12)',
+    borderRadius: '6px',
+    background: 'rgba(24, 144, 255, 0.12)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     color: '#40a9ff',
     fontSize: '14px',
     flexShrink: 0,
+    transition: 'background 0.2s ease, color 0.2s ease',
   };
 
   const socialIconStyle = {
     width: '38px',
     height: '38px',
     borderRadius: '50%',
-    border: '1px solid rgba(255,255,255,0.15)',
-    display: 'flex',
+    border: '1px solid rgba(255, 255, 255, 0.15)',
+    display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
-    color: 'rgba(255,255,255,0.75)',
+    color: 'rgba(255, 255, 255, 0.75)',
     fontSize: '17px',
+    textDecoration: 'none',
+    background: 'transparent',
     transition: 'all 0.25s ease',
   };
 
   const headingStyle = {
-    color: 'white',
+    color: '#ffffff',
     marginBottom: '22px',
-    fontSize: '16px',
+    fontSize: '15px',
     fontWeight: 600,
-    letterSpacing: '0.3px',
+    letterSpacing: '0.5px',
     textTransform: 'uppercase',
   };
 
   const handleSocialEnter = (e, color) => {
     e.currentTarget.style.background = color;
     e.currentTarget.style.borderColor = color;
-    e.currentTarget.style.color = '#fff';
-    e.currentTarget.style.transform = 'translateY(-3px)';
+    e.currentTarget.style.color = '#ffffff';
+    e.currentTarget.style.transform = 'translateY(-2px)';
   };
 
   const handleSocialLeave = (e) => {
     e.currentTarget.style.background = 'transparent';
-    e.currentTarget.style.borderColor = 'rgba(255,255,255,0.15)';
-    e.currentTarget.style.color = 'rgba(255,255,255,0.75)';
+    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.15)';
+    e.currentTarget.style.color = 'rgba(255, 255, 255, 0.75)';
     e.currentTarget.style.transform = 'translateY(0)';
   };
 
   const handleLinkEnter = (e) => {
-    e.target.style.color = '#40a9ff';
+    e.currentTarget.style.color = '#40a9ff';
+    const icon = e.currentTarget.parentElement?.querySelector('.footer-icon-wrap');
+    if (icon) {
+      icon.style.background = 'rgba(24, 144, 255, 0.22)';
+      icon.style.color = '#69c0ff';
+    }
   };
 
   const handleLinkLeave = (e) => {
-    e.target.style.color = 'rgba(255,255,255,0.65)';
+    e.currentTarget.style.color = 'rgba(255, 255, 255, 0.65)';
+    const icon = e.currentTarget.parentElement?.querySelector('.footer-icon-wrap');
+    if (icon) {
+      icon.style.background = 'rgba(24, 144, 255, 0.12)';
+      icon.style.color = '#40a9ff';
+    }
   };
 
   return (
-    <footer
-      ref={footerRef}
-      className="mentorcrew-footer"
-      onPointerMove={handlePointerMove}
-      onPointerEnter={handlePointerEnter}
-      onPointerLeave={handlePointerLeave}
-      style={{
-        position: 'relative',
-        overflow: 'hidden',
-        background: 'linear-gradient(180deg, #001529 0%, #000c17 100%)',
-        color: 'white',
-        paddingTop: '64px',
-        borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-      }}
-    >
-      <style>{`
-        @property --mouse-x {
-          syntax: '<length-percentage>';
-          inherits: true;
-          initial-value: 50%;
-        }
-        @property --mouse-y {
-          syntax: '<length-percentage>';
-          inherits: true;
-          initial-value: 50%;
-        }
-
-        .mentorcrew-footer {
-          --mouse-x: 50%;
-          --mouse-y: 50%;
-        }
-
-        .footer-glass-glow {
-          position: absolute;
-          inset: 0;
-          pointer-events: none;
-          z-index: 1;
-          opacity: 0;
-          transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-          background: radial-gradient(
-            620px circle at var(--mouse-x) var(--mouse-y),
-            rgba(33, 150, 243, 0.14) 0%,
-            rgba(0, 188, 212, 0.07) 25%,
-            rgba(124, 77, 255, 0.05) 45%,
-            transparent 65%
-          );
-        }
-
-        .footer-glass-highlight {
-          position: absolute;
-          inset: 0;
-          pointer-events: none;
-          z-index: 2;
-          opacity: 0;
-          transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-          background: radial-gradient(
-            320px circle at var(--mouse-x) var(--mouse-y),
-            rgba(255, 255, 255, 0.04) 0%,
-            rgba(64, 169, 255, 0.03) 35%,
-            transparent 70%
-          );
-        }
-
-        .footer-glass-border-glow {
-          position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          height: 1px;
-          pointer-events: none;
-          z-index: 2;
-          opacity: 0;
-          transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-          background: radial-gradient(
-            450px circle at var(--mouse-x) 0px,
-            rgba(64, 169, 255, 0.55) 0%,
-            rgba(124, 77, 255, 0.28) 42%,
-            transparent 100%
-          );
-        }
-
-        .footer-glass-glow.active,
-        .footer-glass-highlight.active,
-        .footer-glass-border-glow.active {
-          opacity: 1;
-        }
-
-        @media (hover: none), (max-width: 768px) {
-          .footer-glass-glow,
-          .footer-glass-highlight,
-          .footer-glass-border-glow {
-            display: none !important;
-          }
-        }
-
-        .footer-content-wrap {
-          opacity: 0;
-          transform: translateY(24px);
-          transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-                      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-          will-change: opacity, transform;
-        }
-
-        .footer-content-wrap.is-visible {
-          opacity: 1;
-          transform: translateY(0);
-        }
-
-        @media (max-width: 640px) {
-          .footer-content-wrap {
-            transform: translateY(16px);
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .footer-glass-glow,
-          .footer-glass-highlight,
-          .footer-border-glow {
-            display: none !important;
-          }
-          .footer-content-wrap {
-            transition: opacity 0.3s ease !important;
-            transform: none !important;
-          }
-        }
-      `}</style>
-
-      <div className={isHovered ? "footer-glass-glow active" : "footer-glass-glow"} />
-      <div className={isHovered ? "footer-glass-highlight active" : "footer-glass-highlight"} />
-      <div className={isHovered ? "footer-glass-border-glow active" : "footer-glass-border-glow"} />
-
-      <div
-        className={`footer-content-wrap ${footerVisible ? 'is-visible' : ''}`}
-        style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px', position: 'relative', zIndex: 3 }}
+    <>
+      <footer
+        className="mentorcrew-footer"
+        role="contentinfo"
+        style={{
+          width: '100%',
+          backgroundColor: '#001426',
+          color: '#ffffff',
+          paddingTop: '64px',
+          paddingBottom: '24px',
+          borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+        }}
       >
-        <Row gutter={[48, 40]}>
-          <Col xs={24} sm={24} md={7} lg={7}>
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '12px',
-                marginBottom: '14px',
-              }}
-            >
-              <img
-                src="/m_logo.png"
-                alt="MentorCrew Logo"
-                onError={(e) => {
-                  if (e.currentTarget.src.indexOf('/mentorcrew-logo-symbol.png') === -1) {
-                    e.currentTarget.src = '/mentorcrew-logo-symbol.png';
-                  }
-                }}
+        <div
+          className="footer-content-wrap"
+          style={{
+            maxWidth: '1200px',
+            margin: '0 auto',
+            padding: '0 24px',
+            position: 'relative',
+          }}
+        >
+          <Row gutter={[48, 36]}>
+            {/* Column 1: MentorCrew Branding */}
+            <Col xs={24} sm={12} md={7} lg={7}>
+              <Link
+                to="/"
                 style={{
-                  width: '46px',
-                  height: '46px',
-                  objectFit: 'contain',
-                  display: 'block',
-                  flexShrink: 0,
+                  display: 'inline-block',
+                  textDecoration: 'none',
+                  marginBottom: '20px',
+                  outline: 'none',
                 }}
-              />
-              <span style={{ fontSize: '26px', fontWeight: 700, letterSpacing: '0.5px' }}>
-                Mentor<span style={{ color: '#40a9ff' }}>Crew</span>
-              </span>
-            </div>
-            <p style={{ color: 'rgba(255,255,255,0.55)', lineHeight: '1.7', fontSize: '14px', maxWidth: '260px', marginBottom: '24px' }}>
-              Empowering minds through mentorship and guidance. Connect with experienced mentors to accelerate your growth.
-            </p>
+                aria-label="MentorCrew Home"
+              >
+                <img
+                  src="/whiteLogo.png"
+                  alt="MentorCrew Logo"
+                  style={{
+                    height: '60px',
+                    width: 'auto',
+                    maxWidth: '100%',
+                    objectFit: 'contain',
+                    display: 'block',
+                  }}
+                />
+              </Link>
+              <p
+                style={{
+                  color: 'rgba(255, 255, 255, 0.65)',
+                  lineHeight: '1.7',
+                  fontSize: '14px',
+                  maxWidth: '280px',
+                  marginBottom: '24px',
+                }}
+              >
+                Empowering minds through mentorship and guidance. Connect with experienced mentors to accelerate your growth.
+              </p>
 
-            <div style={{ display: 'flex', gap: '12px' }}>
-              <a href="https://www.linkedin.com/company/mentorcrew-in" target="_blank" rel="noopener noreferrer" style={socialIconStyle} onMouseEnter={(e) => handleSocialEnter(e, '#0077b5')} onMouseLeave={handleSocialLeave}>
-                <LinkedinOutlined />
-              </a>
-              <a href="https://youtube.com/@mentorcrew-in?si=2svNq_H-2j6X6750" target="_blank" rel="noopener noreferrer" style={socialIconStyle} onMouseEnter={(e) => handleSocialEnter(e, '#ff0000')} onMouseLeave={handleSocialLeave}>
-                <YoutubeOutlined />
-              </a>
-              <a href="https://www.instagram.com/mentorcrew.co?igsh=MWplZnNrZmYwOW5vMg==" target="_blank" rel="noopener noreferrer" style={socialIconStyle} onMouseEnter={(e) => handleSocialEnter(e, '#e4405f')} onMouseLeave={handleSocialLeave}>
-                <InstagramOutlined />
-              </a>
-              <a href="https://wa.me/917550066423" target="_blank" rel="noopener noreferrer" style={socialIconStyle} onMouseEnter={(e) => handleSocialEnter(e, '#25D366')} onMouseLeave={handleSocialLeave}>
-                <FaWhatsapp />
-              </a>
-            </div>
-          </Col>
-
-          <Col xs={24} sm={8} md={5} lg={5}>
-            <h4 style={headingStyle}>Quick Links</h4>
-
-            <div style={rowItemStyle}>
-              <span style={iconWrapStyle}><HomeOutlined /></span>
-              <Link to="/" style={linkStyle} onMouseEnter={handleLinkEnter} onMouseLeave={handleLinkLeave}>Home</Link>
-            </div>
-
-            <div style={rowItemStyle}>
-              <span style={iconWrapStyle}><InfoCircleOutlined /></span>
-              <Link to="/" style={linkStyle} onMouseEnter={handleLinkEnter} onMouseLeave={handleLinkLeave}>About Us</Link>
-            </div>
-          </Col>
-
-          <Col xs={24} sm={8} md={6} lg={6}>
-            <h4 style={headingStyle}>Information</h4>
-
-            <Tooltip title={<div style={{ whiteSpace: 'pre-wrap', maxWidth: '400px' }}>{policyContent.terms.content}</div>} overlayStyle={{ maxWidth: '450px' }} placement="top">
-              <div style={{ ...rowItemStyle, cursor: 'pointer' }}>
-                <span style={iconWrapStyle}><FileTextOutlined /></span>
-                <span style={linkStyle}>Terms & Conditions</span>
+              <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+                <a
+                  href="https://www.linkedin.com/company/mentorcrew-in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={socialIconStyle}
+                  onMouseEnter={(e) => handleSocialEnter(e, '#0077b5')}
+                  onMouseLeave={handleSocialLeave}
+                  aria-label="LinkedIn"
+                >
+                  <LinkedinOutlined />
+                </a>
+                <a
+                  href="https://www.youtube.com/@MentorCrew-co"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={socialIconStyle}
+                  onMouseEnter={(e) => handleSocialEnter(e, '#ff0000')}
+                  onMouseLeave={handleSocialLeave}
+                  aria-label="YouTube"
+                >
+                  <YoutubeOutlined />
+                </a>
+                <a
+                  href="https://www.instagram.com/mentorcrew.co?igsh=MWplZnNrZmYwOW5vMg=="
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={socialIconStyle}
+                  onMouseEnter={(e) => handleSocialEnter(e, '#e4405f')}
+                  onMouseLeave={handleSocialLeave}
+                  aria-label="Instagram"
+                >
+                  <InstagramOutlined />
+                </a>
+                <a
+                  href="https://wa.me/917550066423"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={socialIconStyle}
+                  onMouseEnter={(e) => handleSocialEnter(e, '#25D366')}
+                  onMouseLeave={handleSocialLeave}
+                  aria-label="WhatsApp"
+                >
+                  <FaWhatsapp />
+                </a>
               </div>
-            </Tooltip>
+            </Col>
 
-            <Tooltip title={<div style={{ whiteSpace: 'pre-wrap', maxWidth: '400px' }}>{policyContent.privacy.content}</div>} overlayStyle={{ maxWidth: '450px' }} placement="top">
-              <div style={{ ...rowItemStyle, cursor: 'pointer' }}>
-                <span style={iconWrapStyle}><SafetyOutlined /></span>
-                <span style={linkStyle}>Privacy Policy</span>
+            {/* Column 2: QUICK LINKS */}
+            <Col xs={24} sm={12} md={5} lg={5}>
+              <h4 style={headingStyle}>QUICK LINKS</h4>
+
+              <div style={rowItemStyle}>
+                <span className="footer-icon-wrap" style={iconWrapStyle} aria-hidden="true">
+                  <HomeOutlined />
+                </span>
+                <Link
+                  to="/"
+                  style={linkStyle}
+                  onMouseEnter={handleLinkEnter}
+                  onMouseLeave={handleLinkLeave}
+                >
+                  Home
+                </Link>
               </div>
-            </Tooltip>
 
-            <Tooltip title={<div style={{ whiteSpace: 'pre-wrap', maxWidth: '400px' }}>{policyContent.refund.content}</div>} overlayStyle={{ maxWidth: '450px' }} placement="top">
-              <div style={{ ...rowItemStyle, cursor: 'pointer' }}>
-                <span style={iconWrapStyle}><SyncOutlined /></span>
-                <span style={linkStyle}>Refund & Return Policy</span>
+              <div style={rowItemStyle}>
+                <span className="footer-icon-wrap" style={iconWrapStyle} aria-hidden="true">
+                  <EyeOutlined />
+                </span>
+                <Link
+                  to="/vision-mission"
+                  style={linkStyle}
+                  onMouseEnter={handleLinkEnter}
+                  onMouseLeave={handleLinkLeave}
+                >
+                  Mission & Vision
+                </Link>
               </div>
-            </Tooltip>
-          </Col>
+            </Col>
 
-          <Col xs={24} sm={8} md={6} lg={6}>
-            <h4 style={headingStyle}>Contact Us</h4>
+            {/* Column 3: INFORMATION */}
+            <Col xs={24} sm={12} md={6} lg={6}>
+              <h4 style={headingStyle}>INFORMATION</h4>
 
-            <div style={rowItemStyle}>
-              <span style={iconWrapStyle}><EnvironmentOutlined /></span>
-              <a href="https://share.google/dD0uk4XPRDrrczK3G" target="_blank" rel="noopener noreferrer" style={linkStyle} onMouseEnter={handleLinkEnter} onMouseLeave={handleLinkLeave}>
-                Perungudi, Chennai
-              </a>
-            </div>
+              <Tooltip
+                title={<div style={{ whiteSpace: 'pre-wrap', maxWidth: '400px' }}>{policyContent.terms.content}</div>}
+                overlayStyle={{ maxWidth: '450px' }}
+                placement="top"
+              >
+                <div
+                  style={{ ...rowItemStyle, cursor: 'pointer' }}
+                  onClick={() => setActiveModal('terms')}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setActiveModal('terms');
+                    }
+                  }}
+                  aria-label="Open Terms & Conditions"
+                >
+                  <span className="footer-icon-wrap" style={iconWrapStyle} aria-hidden="true">
+                    <FileTextOutlined />
+                  </span>
+                  <span
+                    style={linkStyle}
+                    onMouseEnter={handleLinkEnter}
+                    onMouseLeave={handleLinkLeave}
+                  >
+                    Terms & Conditions
+                  </span>
+                </div>
+              </Tooltip>
 
-            <div style={rowItemStyle}>
-              <span style={iconWrapStyle}><PhoneOutlined /></span>
-              <a href="tel:+917550066423" style={linkStyle} onMouseEnter={handleLinkEnter} onMouseLeave={handleLinkLeave}>
-                +91 7550066423
-              </a>
-            </div>
+              <Tooltip
+                title={<div style={{ whiteSpace: 'pre-wrap', maxWidth: '400px' }}>{policyContent.privacy.content}</div>}
+                overlayStyle={{ maxWidth: '450px' }}
+                placement="top"
+              >
+                <div
+                  style={{ ...rowItemStyle, cursor: 'pointer' }}
+                  onClick={() => setActiveModal('privacy')}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setActiveModal('privacy');
+                    }
+                  }}
+                  aria-label="Open Privacy Policy"
+                >
+                  <span className="footer-icon-wrap" style={iconWrapStyle} aria-hidden="true">
+                    <SafetyOutlined />
+                  </span>
+                  <span
+                    style={linkStyle}
+                    onMouseEnter={handleLinkEnter}
+                    onMouseLeave={handleLinkLeave}
+                  >
+                    Privacy Policy
+                  </span>
+                </div>
+              </Tooltip>
 
-            <div style={rowItemStyle}>
-              <span style={iconWrapStyle}><MailOutlined /></span>
-              <a href="mailto:hello@mentorcrew.co" style={linkStyle} onMouseEnter={handleLinkEnter} onMouseLeave={handleLinkLeave}>
-                hello@mentorcrew.co
-              </a>
-            </div>
-          </Col>
-        </Row>
+              <Tooltip
+                title={<div style={{ whiteSpace: 'pre-wrap', maxWidth: '400px' }}>{policyContent.refund.content}</div>}
+                overlayStyle={{ maxWidth: '450px' }}
+                placement="top"
+              >
+                <div
+                  style={{ ...rowItemStyle, cursor: 'pointer' }}
+                  onClick={() => setActiveModal('refund')}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setActiveModal('refund');
+                    }
+                  }}
+                  aria-label="Open Refund & Return Policy"
+                >
+                  <span className="footer-icon-wrap" style={iconWrapStyle} aria-hidden="true">
+                    <SyncOutlined />
+                  </span>
+                  <span
+                    style={linkStyle}
+                    onMouseEnter={handleLinkEnter}
+                    onMouseLeave={handleLinkLeave}
+                  >
+                    Refund & Return Policy
+                  </span>
+                </div>
+              </Tooltip>
+            </Col>
 
-        <Divider style={{ borderColor: 'rgba(255,255,255,0.08)', margin: '48px 0 20px' }} />
+            {/* Column 4: CONTACT US */}
+            <Col xs={24} sm={12} md={6} lg={6}>
+              <h4 style={headingStyle}>CONTACT US</h4>
 
-        <Row justify="center" style={{ paddingBottom: '20px' }}>
-          <Col>
-            <p style={{ color: 'rgba(255,255,255,0.45)', margin: 0, fontSize: '13px', textAlign: 'center' }}>
-              MentorCrew &copy; {currentYear}. All rights reserved.
-            </p>
-          </Col>
-        </Row>
-      </div>
-    </footer>
+              <div style={rowItemStyle}>
+                <span className="footer-icon-wrap" style={iconWrapStyle} aria-hidden="true">
+                  <EnvironmentOutlined />
+                </span>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Perungudi%2C+Chennai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={linkStyle}
+                  onMouseEnter={handleLinkEnter}
+                  onMouseLeave={handleLinkLeave}
+                  title="View MentorCrew on Google Maps"
+                >
+                  Perungudi, Chennai
+                </a>
+              </div>
+
+              <div style={rowItemStyle}>
+                <span className="footer-icon-wrap" style={iconWrapStyle} aria-hidden="true">
+                  <PhoneOutlined />
+                </span>
+                <a
+                  href="tel:+917550066423"
+                  style={linkStyle}
+                  onMouseEnter={handleLinkEnter}
+                  onMouseLeave={handleLinkLeave}
+                  title="Call MentorCrew"
+                >
+                  +91 7550066423
+                </a>
+              </div>
+
+              <div style={rowItemStyle}>
+                <span className="footer-icon-wrap" style={iconWrapStyle} aria-hidden="true">
+                  <MailOutlined />
+                </span>
+                <a
+                  href="mailto:hello@mentorcrew.co"
+                  style={linkStyle}
+                  onMouseEnter={handleLinkEnter}
+                  onMouseLeave={handleLinkLeave}
+                  title="Email MentorCrew"
+                >
+                  hello@mentorcrew.co
+                </a>
+              </div>
+            </Col>
+          </Row>
+
+          <Divider style={{ borderColor: 'rgba(255, 255, 255, 0.08)', margin: '48px 0 20px' }} />
+
+          <Row justify="center">
+            <Col>
+              <p style={{ color: 'rgba(255, 255, 255, 0.45)', margin: 0, fontSize: '13px', textAlign: 'center' }}>
+                MentorCrew &copy; {currentYear}. All rights reserved.
+              </p>
+            </Col>
+          </Row>
+        </div>
+      </footer>
+
+      {/* Accessible Interactive Policy Modal */}
+      <Modal
+        title={
+          <span style={{ color: '#ffffff', fontSize: '18px', fontWeight: 600 }}>
+            {activeModal ? policyContent[activeModal].title : ''}
+          </span>
+        }
+        open={!!activeModal}
+        onCancel={() => setActiveModal(null)}
+        footer={[
+          <button
+            key="close"
+            onClick={() => setActiveModal(null)}
+            style={{
+              background: '#1890ff',
+              color: '#ffffff',
+              border: 'none',
+              borderRadius: '6px',
+              padding: '8px 20px',
+              cursor: 'pointer',
+              fontWeight: 500,
+              fontSize: '14px',
+            }}
+          >
+            Close
+          </button>,
+        ]}
+        styles={{
+          content: {
+            backgroundColor: '#001a33',
+            color: '#ffffff',
+            border: '1px solid rgba(64, 169, 255, 0.25)',
+            borderRadius: '12px',
+          },
+          header: {
+            backgroundColor: '#001a33',
+            color: '#ffffff',
+            borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+            paddingBottom: '16px',
+          },
+          body: {
+            color: 'rgba(255, 255, 255, 0.85)',
+            maxHeight: '60vh',
+            overflowY: 'auto',
+            padding: '20px 0',
+          },
+          footer: {
+            borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+            paddingTop: '16px',
+          },
+        }}
+      >
+        <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.7, fontSize: '14px' }}>
+          {activeModal ? policyContent[activeModal].content : ''}
+        </div>
+      </Modal>
+    </>
   );
 };
 

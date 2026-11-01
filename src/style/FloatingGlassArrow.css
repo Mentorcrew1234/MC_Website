@@ -1,0 +1,428 @@
+/* ==========================================================================
+   MENTORCREW UNIFIED BRAND DESIGN TOKENS
+   Coordinated palette sampled directly from the MentorCrew Flywheel:
+   - Deep navy: #073763 — primary dark arrow segment and structural outlines
+   - Electric blue: #0878E8 — middle arrow segment and energetic highlights
+   - Teal/cyan: #12B8C4 — final arrow segment and luminous accents
+   - Pale ice blue: #DCEFFA — lightest arrow segment and subtle highlights
+   - White: #F7FCFF — reflective edges and metallic contrast
+   - Tagline Yellow: #FFF000 (bold italic yellow with deep navy shadow)
+   ========================================================================== */
+:root {
+  --mc-shared-navy: #073763;
+  --mc-shared-electric: #0878E8;
+  --mc-shared-cyan: #12B8C4;
+  --mc-shared-icy: #DCEFFA;
+  --mc-shared-white: #F7FCFF;
+  --mc-tagline-yellow: #FFF000;
+}
+
+/* ==========================================================================
+   FLOATING ARROW CONTROL (BOTTOM-LEFT)
+   Pure transparent container without extra background cards, borders, or blur.
+   Fixed at bottom-left of viewport, balancing the WhatsApp button on bottom-right.
+   ========================================================================== */
+
+.floating-glass-arrow-btn {
+  position: fixed;
+  bottom: 24px;
+  bottom: max(24px, env(safe-area-inset-bottom, 24px));
+  left: 24px;
+  left: max(24px, env(safe-area-inset-left, 24px));
+  z-index: 1000;
+  width: clamp(240px, 22vw, 340px);
+  max-width: calc(100vw - 120px);
+
+  /* Pure transparent button — zero container background or border */
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  outline: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  line-height: 0;
+
+  /* Subtle continuous floating glide */
+  animation: floatingArrowGlide 6s ease-in-out infinite;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes floatingArrowGlide {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(-3px) translateX(2px);
+  }
+}
+
+.floating-glass-arrow-btn:hover {
+  transform: translateY(-4px) translateX(3px) scale(1.02);
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.floating-glass-arrow-btn:active {
+  transform: translateY(-1px) translateX(1px) scale(0.98);
+}
+
+.floating-glass-arrow-btn:focus-visible {
+  outline: 2px solid rgba(8, 120, 232, 0.7) !important;
+  outline-offset: 4px;
+}
+
+/* ==========================================================================
+   Sequential Directional Entrance Animations (Left-to-Right Assembly)
+   ========================================================================== */
+.coded-arrow-comp.is-assembled .coded-arrow-stage-1 {
+  transform-box: fill-box;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  animation: stageEntrance1 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.coded-arrow-comp.is-assembled .coded-arrow-stage-2 {
+  transform-box: fill-box;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  animation: stageEntrance2 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+}
+
+.coded-arrow-comp.is-assembled .coded-arrow-stage-3 {
+  transform-box: fill-box;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  animation: stageEntrance3 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.48s both;
+}
+
+.coded-arrow-comp.is-assembled .stage-tagline {
+  transform-box: fill-box;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  animation: taglineEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both;
+}
+
+@keyframes stageEntrance1 {
+  0% {
+    opacity: 0;
+    transform: translateX(-35px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes stageEntrance2 {
+  0% {
+    opacity: 0;
+    transform: translateX(-35px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes stageEntrance3 {
+  0% {
+    opacity: 0;
+    transform: translateX(-35px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes taglineEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================================================
+   Traveling Chevron Wavefront & Specular Energy Pulse
+   ========================================================================== */
+.coded-arrow-chevron-wave {
+  will-change: transform, opacity;
+  animation: codedChevronWave 4.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes codedChevronWave {
+  0% {
+    transform: translateX(-300px);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.95;
+  }
+  84% {
+    opacity: 0.95;
+  }
+  98%, 100% {
+    transform: translateX(1850px);
+    opacity: 0;
+  }
+}
+
+.coded-arrow-sweep {
+  will-change: transform, opacity;
+  animation: codedArrowSweep 4.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes codedArrowSweep {
+  0% {
+    transform: translateX(-550px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.95;
+  }
+  86% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(1950px);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   Segment-by-Segment Activation Glows (Synchronized with Energy Beam)
+   ========================================================================== */
+.coded-arrow-glow-1 {
+  will-change: opacity;
+  animation: segmentGlow1 4.0s ease-in-out infinite;
+}
+
+.coded-arrow-glow-2 {
+  will-change: opacity;
+  animation: segmentGlow2 4.0s ease-in-out infinite;
+}
+
+.coded-arrow-glow-3 {
+  will-change: opacity;
+  animation: segmentGlow3 4.0s ease-in-out infinite;
+}
+
+@keyframes segmentGlow1 {
+  0%, 8%, 30%, 100% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.75;
+  }
+}
+
+@keyframes segmentGlow2 {
+  0%, 28%, 54%, 100% {
+    opacity: 0;
+  }
+  41% {
+    opacity: 0.80;
+  }
+}
+
+@keyframes segmentGlow3 {
+  0%, 52%, 80%, 100% {
+    opacity: 0;
+  }
+  66% {
+    opacity: 0.90;
+  }
+}
+
+/* Synchronized Chevron Ridge Glow Intensification */
+.bevel-stroke-1 {
+  animation: strokeGlow1 4.0s ease-in-out infinite;
+}
+.bevel-stroke-2 {
+  animation: strokeGlow2 4.0s ease-in-out infinite;
+}
+.bevel-stroke-3 {
+  animation: strokeGlow3 4.0s ease-in-out infinite;
+}
+
+@keyframes strokeGlow1 {
+  0%, 8%, 30%, 100% {
+    stroke-width: 3.5;
+    filter: none;
+  }
+  18% {
+    stroke-width: 4.5;
+    filter: drop-shadow(0 0 6px rgba(247, 252, 255, 0.9));
+  }
+}
+
+@keyframes strokeGlow2 {
+  0%, 28%, 54%, 100% {
+    stroke-width: 3.5;
+    filter: none;
+  }
+  41% {
+    stroke-width: 4.5;
+    filter: drop-shadow(0 0 8px rgba(18, 184, 196, 0.9));
+  }
+}
+
+@keyframes strokeGlow3 {
+  0%, 52%, 80%, 100% {
+    stroke-width: 4.5;
+    filter: none;
+  }
+  66% {
+    stroke-width: 6;
+    filter: drop-shadow(0 0 12px rgba(18, 184, 196, 1)) drop-shadow(0 0 6px rgba(8, 120, 232, 1));
+  }
+}
+
+/* ==========================================================================
+   Typography: Recolor-Matched Stage Labels & Central Tagline
+   All labels in Deep Navy #073763 with coordinated highlights
+   ========================================================================== */
+
+.stage-label {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  letter-spacing: -0.02em;
+  user-select: none;
+  font-weight: 900;
+  transition: opacity 0.4s ease, filter 0.4s ease;
+}
+
+.stage-label-top,
+.stage-label-bot {
+  font-size: 92px;
+}
+
+.stage-label-prominent {
+  font-size: 96px;
+  font-weight: 950;
+}
+
+/* Stage 1: GOOD / WE — Deep Navy with Icy-Blue Highlight */
+.stage-label-s1 {
+  fill: #073763 !important;
+  filter: drop-shadow(0 1px 2px rgba(220, 239, 250, 0.95)) drop-shadow(0 0 1px rgba(247, 252, 255, 0.8));
+}
+
+/* Stage 2: TO / RISE — Deep Navy with Cyan Edge Glow */
+.stage-label-s2 {
+  fill: #073763 !important;
+  filter: drop-shadow(0 1px 2px rgba(18, 184, 196, 0.85)) drop-shadow(0 0 4px rgba(8, 120, 232, 0.65));
+}
+
+/* Stage 3: GREAT / TALENTS — Deep Navy with Teal/Cyan & Electric-Blue Rim Glow */
+.stage-label-s3 {
+  fill: #073763 !important;
+  filter: drop-shadow(0 1px 3px rgba(18, 184, 196, 0.95)) drop-shadow(0 0 8px rgba(8, 120, 232, 0.85));
+}
+
+/* Central Signature Tagline: Bold Italic Yellow #FFF000 with High-Contrast Navy Shadow */
+.stage-tagline {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 74px;
+  letter-spacing: -0.015em;
+  fill: var(--mc-tagline-yellow, #FFF000) !important;
+  user-select: none;
+  filter: drop-shadow(2px 3px 2.5px rgba(7, 55, 99, 0.95)) drop-shadow(0 0 3px rgba(4, 34, 62, 0.7));
+}
+
+/* ==========================================================================
+   Coded Three-Arrow Process Component (In-Page Native SVG)
+   ========================================================================== */
+.floating-glass-arrow-btn .coded-arrow-comp {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+
+.coded-arrow-comp {
+  display: block;
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 0;
+  user-select: none;
+}
+
+.coded-arrow-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 8px 24px rgba(7, 55, 99, 0.28)) drop-shadow(0 0 16px rgba(18, 184, 196, 0.22));
+  transition: filter 0.3s ease;
+}
+
+.floating-glass-arrow-btn:hover .coded-arrow-svg {
+  filter: drop-shadow(0 14px 36px rgba(7, 55, 99, 0.45))
+          drop-shadow(0 0 28px rgba(8, 120, 232, 0.45))
+          drop-shadow(0 0 16px rgba(18, 184, 196, 0.65));
+}
+
+/* Tablet adjustments */
+@media (max-width: 1024px) {
+  .floating-glass-arrow-btn {
+    bottom: 20px;
+    bottom: max(20px, env(safe-area-inset-bottom, 20px));
+    left: 20px;
+    left: max(20px, env(safe-area-inset-left, 20px));
+    width: clamp(210px, 26vw, 280px);
+  }
+}
+
+/* Mobile adjustments (prevents overlap with page content and WhatsApp button) */
+@media (max-width: 640px) {
+  .floating-glass-arrow-btn {
+    bottom: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom, 16px));
+    left: 16px;
+    left: max(16px, env(safe-area-inset-left, 16px));
+    width: clamp(170px, 44vw, 220px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-glass-arrow-btn,
+  .coded-arrow-stage-1,
+  .coded-arrow-stage-2,
+  .coded-arrow-stage-3,
+  .stage-tagline,
+  .coded-arrow-glow-1,
+  .coded-arrow-glow-2,
+  .coded-arrow-glow-3,
+  .bevel-stroke-1,
+  .bevel-stroke-2,
+  .bevel-stroke-3 {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .coded-arrow-chevron-wave,
+  .coded-arrow-sweep {
+    animation: none !important;
+    display: none !important;
+  }
+}
