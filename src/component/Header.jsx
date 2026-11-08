@@ -782,7 +782,7 @@ import { gsap } from 'gsap';
 
 const NAV_ITEMS = [
   { key: 'lnd', label: 'L&D', type: 'external', href: 'https://lnd.mentorcrew.co/' },
-  { key: 'staffing', label: 'Staffing', type: 'external', href: 'https://www.techruit.co/' },
+  { key: 'staffing', label: 'Staffing', type: 'external', href: 'https://tecruit.co/' },
   { key: 'products', label: 'Products', type: 'internal', path: '/products' },
 ];
 
@@ -983,6 +983,15 @@ const Header = ({ onNavigate, onTalkToUs, currentPath = '/', entranceStage = 'co
   };
 
   const handleNavigate = (path) => {
+    if (path === '/') {
+      if (window.location.pathname === '/') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        if (onNavigate) onNavigate('/');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
+    }
     if (onNavigate) onNavigate(path);
   };
 

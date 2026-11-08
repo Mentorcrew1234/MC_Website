@@ -1126,7 +1126,7 @@ const ModernLandingPage = ({ entranceStage = 'completed', onVideoStarted }) => {
         </div>
 
         {/* 3-COLUMN COMPOSITION: 01 MISSION | CENTRAL LEARNING ORB | 02 VISION */}
-        <div className="section-container story-main-trio-container">
+        <div className="section-container story-main-trio-container" id="mission-vision">
           {/* LEFT: 01 MISSION */}
           <div
             className="story-act-card story-act-mission story-reveal-mission is-visible"

@@ -141,6 +141,7 @@ import Header from './component/Header';
 import WhatsAppButton from './component/WhatsAppButton';
 import TalkToUs from './component/TalkToUs';
 import WorkshopLandingPage from './screens/WorkshopLandingPage';
+import SaveethaPosterPopup from './component/SaveethaPosterPopup';
 
 const { Content } = Layout;
 
@@ -185,6 +186,27 @@ const AppContent = () => {
       clearTimeout(completeTimer);
     };
   }, [isHomePage]);
+
+  // Handle hash anchor scrolling (e.g. #mission-vision) and scroll restoration
+  useEffect(() => {
+    if (location.hash === '#mission-vision') {
+      const scrollTimer = setTimeout(() => {
+        const el = document.getElementById('mission-vision');
+        if (el) {
+          const headerOffset = 90;
+          const elementPosition = el.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth',
+          });
+        }
+      }, 150);
+      return () => clearTimeout(scrollTimer);
+    } else if (!location.hash) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }, [location.pathname, location.hash]);
 
   const [loginVisible, setLoginVisible] = useState(false);
   const [talkToUsVisible, setTalkToUsVisible] = useState(false);
@@ -235,6 +257,7 @@ const AppContent = () => {
       <Footer />
       {/* <Chatbot /> */}
       {!isWorkshopPage && <WhatsAppButton />}
+      <SaveethaPosterPopup />
     </Layout>
   );
 };

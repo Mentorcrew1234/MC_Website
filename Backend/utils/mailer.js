@@ -39,12 +39,22 @@
 
 const { Resend } = require('resend');
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+let resendClient = null;
+function getResendClient() {
+  if (!resendClient && process.env.RESEND_API_KEY) {
+    resendClient = new Resend(process.env.RESEND_API_KEY);
+  }
+  return resendClient;
+}
 
 async function sendContactNotification(contact) {
   const { name, email, company, topic, message } = contact;
+  const client = getResendClient();
+  if (!client) {
+    throw new Error('Resend API key is not configured');
+  }
 
-  await resend.emails.send({
+  const result = await client.emails.send({
     from: 'Website Contact <onboarding@resend.dev>',
     to: 'hello@mentorcrew.co',
     reply_to: email,
@@ -68,6 +78,11 @@ ${message}
       <p>${message.replace(/\n/g, '<br>')}</p>
     `,
   });
+
+  if (result.error) {
+    throw new Error(result.error.message || 'Failed to dispatch email via Resend');
+  }
+  return result;
 }
 
 module.exports = { sendContactNotification };

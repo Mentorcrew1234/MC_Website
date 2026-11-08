@@ -1,0 +1,118 @@
+.saveetha-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 8, 20, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 24px);
+  animation: saveethaFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  box-sizing: border-box;
+}
+
+.saveetha-popup-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: min(92vw, 820px);
+  max-height: min(90vh, 92dvh);
+  animation: saveethaScaleIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  outline: none;
+}
+
+.saveetha-popup-img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(85vh, 88dvh);
+  object-fit: contain;
+  display: block;
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.saveetha-popup-close-btn {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, color 0.2s ease;
+  z-index: 100000;
+  padding: 0;
+}
+
+.saveetha-popup-close-btn:hover,
+.saveetha-popup-close-btn:focus-visible {
+  transform: scale(1.12);
+  background: #f8fafc;
+  color: #dc2626;
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.saveetha-popup-close-btn:active {
+  transform: scale(0.95);
+}
+
+@keyframes saveethaFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes saveethaScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .saveetha-popup-overlay {
+    padding: 10px;
+  }
+
+  .saveetha-popup-container {
+    max-width: 96vw;
+    max-height: 90vh;
+  }
+
+  .saveetha-popup-img {
+    max-height: 80vh;
+    border-radius: 8px;
+  }
+
+  .saveetha-popup-close-btn {
+    top: -12px;
+    right: -8px;
+    width: 32px;
+    height: 32px;
+    font-size: 17px;
+  }
+}

@@ -9,15 +9,19 @@ import {
   InstagramOutlined,
   HomeOutlined,
   InfoCircleOutlined,
-  CustomerServiceOutlined,
+  CompassOutlined,
+  TeamOutlined,
+  ReadOutlined,
   FileTextOutlined,
   SafetyOutlined,
   SyncOutlined,
 } from '@ant-design/icons';
 import { FaWhatsapp } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 const Footer = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
   const currentYear = new Date().getFullYear();
   const [isHovered, setIsHovered] = useState(false);
   const [footerVisible, setFooterVisible] = useState(false);
@@ -60,6 +64,39 @@ const Footer = () => {
   const handlePointerLeave = useCallback(() => {
     setIsHovered(false);
   }, []);
+
+  const handleHomeClick = (e) => {
+    e.preventDefault();
+    if (location.pathname === '/') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      navigate('/');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleMissionVisionClick = (e) => {
+    e.preventDefault();
+    const scrollToMissionVision = () => {
+      const el = document.getElementById('mission-vision');
+      if (el) {
+        const headerOffset = 90;
+        const elementPosition = el.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth',
+        });
+      }
+    };
+
+    if (location.pathname === '/') {
+      scrollToMissionVision();
+    } else {
+      navigate('/#mission-vision');
+      setTimeout(scrollToMissionVision, 150);
+    }
+  };
 
   const policyContent = {
     terms: {
@@ -300,6 +337,39 @@ Important Notes:
           .footer-content-wrap {
             transform: translateY(16px);
           }
+        .footer-logo-wrap {
+          margin-bottom: 18px;
+          display: flex;
+          align-items: center;
+        }
+
+        .footer-logo-img {
+          width: auto;
+          height: auto;
+          max-width: 215px;
+          max-height: 74px;
+          object-fit: contain;
+          display: block;
+        }
+
+        @media (max-width: 768px) {
+          .footer-logo-wrap {
+            margin-bottom: 16px;
+          }
+          .footer-logo-img {
+            max-width: 180px !important;
+            max-height: 64px !important;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .footer-logo-wrap {
+            margin-bottom: 14px;
+          }
+          .footer-logo-img {
+            max-width: 160px !important;
+            max-height: 56px !important;
+          }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -325,33 +395,25 @@ Important Notes:
       >
         <Row gutter={[48, 40]}>
           <Col xs={24} sm={24} md={7} lg={7}>
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '12px',
-                marginBottom: '14px',
-              }}
-            >
+            <div className="footer-logo-wrap">
               <img
-                src="/m_logo.png"
+                src="/whiteLogo.png"
                 alt="MentorCrew Logo"
                 onError={(e) => {
                   if (e.currentTarget.src.indexOf('/mentorcrew-logo-symbol.png') === -1) {
                     e.currentTarget.src = '/mentorcrew-logo-symbol.png';
                   }
                 }}
+                className="footer-logo-img"
                 style={{
-                  width: '46px',
-                  height: '46px',
+                  width: 'auto',
+                  height: 'auto',
+                  maxWidth: '215px',
+                  maxHeight: '74px',
                   objectFit: 'contain',
                   display: 'block',
-                  flexShrink: 0,
                 }}
               />
-              <span style={{ fontSize: '26px', fontWeight: 700, letterSpacing: '0.5px' }}>
-                Mentor<span style={{ color: '#40a9ff' }}>Crew</span>
-              </span>
             </div>
             <p style={{ color: 'rgba(255,255,255,0.55)', lineHeight: '1.7', fontSize: '14px', maxWidth: '260px', marginBottom: '24px' }}>
               Empowering minds through mentorship and guidance. Connect with experienced mentors to accelerate your growth.
@@ -378,12 +440,12 @@ Important Notes:
 
             <div style={rowItemStyle}>
               <span style={iconWrapStyle}><HomeOutlined /></span>
-              <Link to="/" style={linkStyle} onMouseEnter={handleLinkEnter} onMouseLeave={handleLinkLeave}>Home</Link>
+              <Link to="/" onClick={handleHomeClick} style={linkStyle} onMouseEnter={handleLinkEnter} onMouseLeave={handleLinkLeave}>Home</Link>
             </div>
 
             <div style={rowItemStyle}>
-              <span style={iconWrapStyle}><InfoCircleOutlined /></span>
-              <Link to="/" style={linkStyle} onMouseEnter={handleLinkEnter} onMouseLeave={handleLinkLeave}>About Us</Link>
+              <span style={iconWrapStyle}><CompassOutlined /></span>
+              <Link to="/#mission-vision" onClick={handleMissionVisionClick} style={linkStyle} onMouseEnter={handleLinkEnter} onMouseLeave={handleLinkLeave}>Mission & Vision</Link>
             </div>
           </Col>
 

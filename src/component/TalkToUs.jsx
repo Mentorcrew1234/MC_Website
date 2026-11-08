@@ -540,9 +540,10 @@ const HELP_OPTIONS = [
   'Something Else',
 ];
 
-// Base URL for the contact API. Override via REACT_APP_API_BASE_URL in
-// production builds (e.g. set it in .env.production).
-const API_BASE_URL = 'http://localhost:5000';
+// Dynamic base URL for the contact API. Override via VITE_API_BASE_URL in
+// production builds. In development defaults to http://localhost:5000,
+// and in production falls back to relative /api/contact when served together.
+const API_BASE_URL = import.meta.env?.VITE_API_BASE_URL || (import.meta.env?.DEV ? 'http://localhost:5000' : '');
 
 // Mirrors the visible/onClose pattern already used by <Login />, so it can
 // be dropped into App.js the same way.
@@ -553,6 +554,7 @@ const TalkToUs = ({ visible, onClose }) => {
   if (!visible) return null;
 
   const handleSubmit = async (values) => {
+    if (submitting) return;
     setSubmitting(true);
     try {
       const { name, email, company, topic, message: userMessage } = values;
