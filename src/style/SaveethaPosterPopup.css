@@ -20,15 +20,38 @@
   justify-content: center;
   max-width: min(92vw, 820px);
   max-height: min(90vh, 92dvh);
+  margin-top: 32px;
   animation: saveethaScaleIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   outline: none;
+}
+
+.saveetha-popup-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 12px;
+  outline: none;
+  max-height: min(80vh, 84dvh);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), filter 0.25s ease;
+}
+
+.saveetha-popup-link:hover {
+  transform: scale(1.012);
+  filter: brightness(1.02);
+}
+
+.saveetha-popup-link:focus-visible {
+  outline: 3px solid #38bdf8;
+  outline-offset: 4px;
 }
 
 .saveetha-popup-img {
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: min(85vh, 88dvh);
+  max-height: min(80vh, 84dvh);
   object-fit: contain;
   display: block;
   border-radius: 12px;
@@ -39,23 +62,20 @@
 
 .saveetha-popup-close-btn {
   position: absolute;
-  top: -14px;
-  right: -14px;
+  top: -46px;
+  right: 0;
   width: 38px;
   height: 38px;
   border-radius: 50%;
   background: #ffffff;
   color: #0f172a;
-  border: 2px solid rgba(15, 23, 42, 0.1);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-  font-size: 20px;
-  line-height: 1;
-  font-weight: 700;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, color 0.2s ease;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
   z-index: 100000;
   padding: 0;
 }
@@ -63,10 +83,10 @@
 .saveetha-popup-close-btn:hover,
 .saveetha-popup-close-btn:focus-visible {
   transform: scale(1.12);
-  background: #f8fafc;
-  color: #dc2626;
-  outline: 2px solid #38bdf8;
-  outline-offset: 2px;
+  background: #ef4444;
+  color: #ffffff;
+  outline: none;
+  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.45);
 }
 
 .saveetha-popup-close-btn:active {
@@ -95,24 +115,24 @@
 
 @media (max-width: 640px) {
   .saveetha-popup-overlay {
-    padding: 10px;
+    padding: 12px;
   }
 
   .saveetha-popup-container {
     max-width: 96vw;
     max-height: 90vh;
+    margin-top: 36px;
   }
 
   .saveetha-popup-img {
-    max-height: 80vh;
+    max-height: 75vh;
     border-radius: 8px;
   }
 
   .saveetha-popup-close-btn {
-    top: -12px;
-    right: -8px;
-    width: 32px;
-    height: 32px;
-    font-size: 17px;
+    top: -42px;
+    right: 0;
+    width: 36px;
+    height: 36px;
   }
 }

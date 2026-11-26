@@ -1,29 +1,21 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { X } from 'lucide-react';
 import '../style/SaveethaPosterPopup.css';
 
-const SESSION_STORAGE_KEY = 'mc_saveetha_poster_dismissed';
+const SIGNUP_URL = 'https://qrfy.io/JHhKdzT4im';
 
 const SaveethaPosterPopup = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    // Check if user already dismissed or saw the poster during this browser session
+    // Clear any previous dismissal session keys so refresh always triggers popup
     try {
-      if (sessionStorage.getItem(SESSION_STORAGE_KEY) === 'true') {
-        return;
-      }
-    } catch (e) {
-      // Ignore sessionStorage access errors (e.g. strict iframe settings)
-    }
+      sessionStorage.removeItem('mc_saveetha_poster_dismissed');
+      sessionStorage.removeItem('mc_saveetha_mdp_poster_dismissed_v2');
+    } catch (e) {}
 
-    // Full 5-second delay after initial mount
+    // Full 5-second delay after initial mount/refresh, regardless of page scroll position
     const timer = setTimeout(() => {
-      try {
-        if (sessionStorage.getItem(SESSION_STORAGE_KEY) === 'true') {
-          return;
-        }
-      } catch (e) {}
-
       setIsOpen(true);
     }, 5000);
 
@@ -32,9 +24,6 @@ const SaveethaPosterPopup = () => {
 
   const handleClose = useCallback(() => {
     setIsOpen(false);
-    try {
-      sessionStorage.setItem(SESSION_STORAGE_KEY, 'true');
-    } catch (e) {}
   }, []);
 
   // Handle escape key and lock body scrolling while modal is open
@@ -66,7 +55,7 @@ const SaveethaPosterPopup = () => {
       onClick={handleClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Saveetha Engineering College Promotional Poster"
+      aria-label="Saveetha Engineering College and MentorCrew MDP Masterclass Poster"
     >
       <div
         className="saveetha-popup-container"
@@ -77,14 +66,27 @@ const SaveethaPosterPopup = () => {
           className="saveetha-popup-close-btn"
           onClick={handleClose}
           aria-label="Close poster"
+          title="Close poster"
         >
-          &times;
+          <X size={20} strokeWidth={2.5} />
         </button>
-        <img
-          src="/saveetha%20poster.jpeg"
-          alt="MentorCrew and Saveetha Engineering College program poster"
-          className="saveetha-popup-img"
-        />
+        <a
+          href={SIGNUP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="saveetha-popup-link"
+          title="Click to register for the Saveetha MDP Masterclass"
+        >
+          <picture>
+            <source srcSet="/SEC_MDP_Poster2_SignUp.webp" type="image/webp" />
+            <source srcSet="/SEC_MDP_Poster2_SignUp.jpg" type="image/jpeg" />
+            <img
+              src="/SEC_MDP_Poster2_SignUp.jpg"
+              alt="MentorCrew & Saveetha Engineering College - The MDP Masterclass: From Star Performer to Manager (12 & 13 December 2026)"
+              className="saveetha-popup-img"
+            />
+          </picture>
+        </a>
       </div>
     </div>
   );

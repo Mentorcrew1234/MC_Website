@@ -719,7 +719,7 @@ import CountUp from './CountUp';
 // Replace these values with verified MentorCrew statistics.
 const sessions = 10;
 const STUDENTS_ENROLLED = 500;
-const STUDENTS_PLACED = 5;
+const STUDENTS_PLACED = 6;
 
 const stats = [
   {
