@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { X } from 'lucide-react';
 import '../style/SaveethaPosterPopup.css';
 
-const SIGNUP_URL = 'https://qrfy.io/JHhKdzT4im';
+const SIGNUP_URL = 'https://docs.google.com/forms/d/1_Jax8d7P79m5hc10pvoLv9B1DHsgS4zn2JJmrJesSec/viewform';
 
 const SaveethaPosterPopup = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -78,10 +78,10 @@ const SaveethaPosterPopup = () => {
           title="Click to register for the Saveetha MDP Masterclass"
         >
           <picture>
-            <source srcSet="/SEC_MDP_Poster2_SignUp.webp" type="image/webp" />
-            <source srcSet="/SEC_MDP_Poster2_SignUp.jpg" type="image/jpeg" />
+            <source srcSet="/SEC_MDP_Signup.webp" type="image/webp" />
+            <source srcSet="/SEC_MDP_Signup.png" type="image/png" />
             <img
-              src="/SEC_MDP_Poster2_SignUp.jpg"
+              src="/SEC_MDP_Signup.png"
               alt="MentorCrew & Saveetha Engineering College - The MDP Masterclass: From Star Performer to Manager (12 & 13 December 2026)"
               className="saveetha-popup-img"
             />
