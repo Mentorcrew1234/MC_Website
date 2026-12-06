@@ -144,6 +144,7 @@ import WhatsAppButton from './component/WhatsAppButton';
 import TalkToUs from './component/TalkToUs';
 import WorkshopLandingPage from './screens/WorkshopLandingPage';
 import SaveethaPosterPopup from './component/SaveethaPosterPopup';
+import RouteSEO from './component/RouteSEO';
 
 const { Content } = Layout;
 
@@ -199,6 +200,9 @@ const AppContent = () => {
     } else {
       navigate(path);
       setLoginVisible(false);
+      if (path === '/') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
   };
 
@@ -208,6 +212,7 @@ const AppContent = () => {
 
   return (
     <Layout style={{ minHeight: '100vh' }}>
+      <RouteSEO />
       <Header
         onNavigate={handleNavigate}
         onTalkToUs={() => setTalkToUsVisible(true)}

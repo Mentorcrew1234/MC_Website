@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Calendar,
   Clock,
@@ -175,7 +176,7 @@ const WorkshopLandingPage = () => {
             ) : (
               <img
                 src={POSTER_IMAGE_SRC}
-                alt="MentorCrew QA Automation with AI Official Poster"
+                alt="MentorCrew QA Automation with AI Live Workshop Poster — Selenium, TestNG, Jenkins, REST Assured, ChatGPT and GitHub Copilot"
                 className="workshop-poster-img"
                 onError={() => setPosterFailed(true)}
               />
@@ -241,11 +242,24 @@ const WorkshopLandingPage = () => {
               engineering lifecycle, QA engineers must evolve to lead the automation curve.
             </p>
             <p>
-              <strong>QA Automation with AI</strong> by MentorCrew is an intensive, practical masterclass
-              built to equip testers and engineers with actionable modern tooling. You will discover how
-              to leverage Selenium, TestNG, Jenkins, and cutting-edge generative AI assistants (ChatGPT &
-              Copilot) to design self-healing locators, automate test case generation, and validate complex
-              APIs with speed and precision.
+              <strong>QA Automation with AI</strong> by{' '}
+              <Link
+                to="/vision-mission"
+                style={{ color: '#4f46e5', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '3px' }}
+              >
+                MentorCrew
+              </Link>{' '}
+              is an intensive, practical masterclass built to equip testers and engineers with actionable modern tooling.
+              Part of our{' '}
+              <Link
+                to="/products"
+                style={{ color: '#4f46e5', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '3px' }}
+              >
+                industry-aligned training and staffing programs
+              </Link>
+              , this session shows you how to leverage Selenium, TestNG, Jenkins, and cutting-edge generative AI
+              assistants (ChatGPT &amp; Copilot) to design self-healing locators, automate test case generation, and
+              validate complex APIs with speed and precision.
             </p>
           </div>
         </section>
@@ -352,17 +366,37 @@ const WorkshopLandingPage = () => {
           </div>
           <div className="contact-item">
             <Globe size={15} className="contact-icon" aria-hidden="true" />
-            <a href="https://www.mentorcrew.co" target="_blank" rel="noopener noreferrer">
-              www.mentorcrew.co
-            </a>
+            <Link to="/">www.mentorcrew.co</Link>
           </div>
           <div className="contact-item">
             <Instagram size={15} className="contact-icon" aria-hidden="true" />
-            <a href="https://instagram.com/mentorcrew.co" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.instagram.com/mentorcrew.co" target="_blank" rel="noopener noreferrer">
               @mentorcrew.co
             </a>
           </div>
         </section>
+
+        {/* ===================================================================
+            10b. MENTORCREW ECOSYSTEM & INTERNAL LINKS
+            =================================================================== */}
+        <nav className="workshop-contact-bar" aria-label="MentorCrew Ecosystem Links">
+          <div className="contact-item">
+            <Link to="/products">Explore Products &amp; Services</Link>
+          </div>
+          <div className="contact-item">
+            <Link to="/vision-mission">Our Mission &amp; Vision</Link>
+          </div>
+          <div className="contact-item">
+            <a href="https://lnd.mentorcrew.co/" target="_blank" rel="noopener noreferrer">
+              MentorCrew L&amp;D Course Catalog
+            </a>
+          </div>
+          <div className="contact-item">
+            <a href="https://tecruit.co/" target="_blank" rel="noopener noreferrer">
+              Tecruit Tech Staffing &amp; Placements
+            </a>
+          </div>
+        </nav>
 
         {/* ===================================================================
             11. IN-PAGE REGISTRATION CALL TO ACTION

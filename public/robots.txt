@@ -1,0 +1,24 @@
+# MentorCrew robots.txt
+User-agent: *
+Allow: /
+
+# Search & AI Search Crawlers (explicitly allowed for discovery and citations)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://www.mentorcrew.co/sitemap.xml

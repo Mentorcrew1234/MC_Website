@@ -285,6 +285,7 @@ Important Notes:
                 <Link
                   to="/"
                   style={linkStyle}
+                  onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                   onMouseEnter={handleLinkEnter}
                   onMouseLeave={handleLinkLeave}
                 >

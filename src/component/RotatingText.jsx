@@ -10,7 +10,7 @@ import { motion, AnimatePresence } from 'motion/react';
 
 /**
  * React Bits - RotatingText Component
- * Provides seamless vertical sliding text transitions with character-level staggering.
+ * Provides seamless word-by-word or character-by-character text transitions.
  * Zero layout shifts with fixed line-height containers, screen reader announcements,
  * and prefers-reduced-motion accessibility fallbacks.
  */
@@ -160,35 +160,54 @@ const RotatingText = forwardRef((props, ref) => {
           className={`stats-rotating-inner ${splitLevelClassName}`}
           style={{ display: 'inline-flex', alignItems: 'center' }}
         >
-          {words.map((word, wIdx) => {
-            const wordChars = Array.from(word);
-            return (
-              <React.Fragment key={wIdx}>
-                <span style={{ display: 'inline-flex', whiteSpace: 'nowrap' }}>
-                  {wordChars.map((char, cIdx) => {
-                    const globalIdx = charOffsetCounter++;
-                    return (
-                      <motion.span
-                        key={cIdx}
-                        initial={initial}
-                        animate={animate}
-                        exit={exit}
-                        transition={{
-                          ...transition,
-                          delay: getStaggerDelay(globalIdx, totalChars),
-                        }}
-                        className={elementLevelClassName}
-                        style={{ display: 'inline-block' }}
-                      >
-                        {char}
-                      </motion.span>
-                    );
-                  })}
-                </span>
-                {wIdx < words.length - 1 && <span>&nbsp;</span>}
-              </React.Fragment>
-            );
-          })}
+          {splitBy === 'words'
+            ? words.map((word, wIdx) => (
+                <React.Fragment key={wIdx}>
+                  <motion.span
+                    initial={initial}
+                    animate={animate}
+                    exit={exit}
+                    transition={{
+                      ...transition,
+                      delay: getStaggerDelay(wIdx, words.length),
+                    }}
+                    className={elementLevelClassName}
+                    style={{ display: 'inline-block', whiteSpace: 'nowrap' }}
+                  >
+                    {word}
+                  </motion.span>
+                  {wIdx < words.length - 1 && <span>&nbsp;</span>}
+                </React.Fragment>
+              ))
+            : words.map((word, wIdx) => {
+                const wordChars = Array.from(word);
+                return (
+                  <React.Fragment key={wIdx}>
+                    <span style={{ display: 'inline-flex', whiteSpace: 'nowrap' }}>
+                      {wordChars.map((char, cIdx) => {
+                        const globalIdx = charOffsetCounter++;
+                        return (
+                          <motion.span
+                            key={cIdx}
+                            initial={initial}
+                            animate={animate}
+                            exit={exit}
+                            transition={{
+                              ...transition,
+                              delay: getStaggerDelay(globalIdx, totalChars),
+                            }}
+                            className={elementLevelClassName}
+                            style={{ display: 'inline-block' }}
+                          >
+                            {char}
+                          </motion.span>
+                        );
+                      })}
+                    </span>
+                    {wIdx < words.length - 1 && <span>&nbsp;</span>}
+                  </React.Fragment>
+                );
+              })}
         </motion.span>
       </AnimatePresence>
     </span>

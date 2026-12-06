@@ -79,6 +79,26 @@
   cursor: default;
 }
 
+/* Clickable poster link wrapper */
+.saveetha-poster-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.saveetha-poster-link:hover {
+  transform: scale(1.01);
+}
+
+.saveetha-poster-link:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 4px;
+}
+
 /* Poster image - complete presentation, contained, high quality */
 .saveetha-poster-img {
   display: block;

@@ -721,32 +721,13 @@ import CountUp from './CountUp';
 import HeroHeadline from './HeroHeadline';
 import RotatingText from './RotatingText';
 import AboutHeadline from './AboutHeadline';
+import ImpactHeadline from './ImpactHeadline';
 
-// Three structured product showcases (placeholder concepts)
+// Three structured Business Ecosystem showcases matching header navigation order: L&D, Staffing, Products
 const productShowcases = [
   {
     id: 'product-01',
     number: '01',
-    icon: GraduationCap,
-    badge: '',
-    title: 'Courses and Services',
-    category: 'Enterprise LMS Suite',
-    description:
-      'Build industry-ready talent through structured technical education, practical training, and expert mentorship. MentorCrew bridges the gap between academic knowledge and the skills employers expect.',
-    bullets: [
-      'Industry-aligned technical and professional courses',
-      'Hands-on projects and practical skill development',
-      'Mentor-led learning and career guidance',
-    ],
-    ctaText: 'Explore Courses',
-    ctaLink: 'https://lnd.mentorcrew.co/',
-    layout: 'image-left',
-    image: '/cources and services.png',
-    alt: 'MentorCrew Courses and Services Platform',
-  },
-  {
-    id: 'product-02',
-    number: '02',
     icon: TrendingUp,
     badge: '',
     title: 'L & D',
@@ -760,13 +741,15 @@ const productShowcases = [
     ],
     ctaText: 'Explore L&D Solutions',
     ctaLink: '/products',
-    layout: 'content-left',
+    layout: 'image-left',
     image: '/l&D image.png',
     alt: 'MentorCrew Learning and Development Solutions',
+    width: 1672,
+    height: 941,
   },
   {
-    id: 'product-03',
-    number: '03',
+    id: 'product-02',
+    number: '02',
     icon: Users,
     badge: '',
     title: 'Staffing',
@@ -780,9 +763,33 @@ const productShowcases = [
     ],
     ctaText: 'Find Talent',
     ctaLink: 'https://tecruit.co/',
-    layout: 'image-left',
+    layout: 'content-left',
     image: '/staffing.png',
     alt: 'MentorCrew Staffing and Talent Matching Platform',
+    width: 1600,
+    height: 900,
+  },
+  {
+    id: 'product-03',
+    number: '03',
+    icon: GraduationCap,
+    badge: '',
+    title: 'Products',
+    category: 'Enterprise LMS Suite',
+    description:
+      'Explore the solutions built to simplify workflows, strengthen capabilities, and create meaningful opportunities for career and organizational growth.',
+    bullets: [
+      'Modular digital platforms for structured skill development and readiness',
+      'Hands-on project workflows and practical capability building',
+      'Mentor-guided progression connecting talent with real opportunities',
+    ],
+    ctaText: 'Explore Products',
+    ctaLink: 'https://lnd.mentorcrew.co/',
+    layout: 'image-left',
+    image: '/cources and services.png',
+    alt: 'MentorCrew Courses, Services, and Enterprise LMS Platform',
+    width: 1672,
+    height: 941,
   },
 ];
 
@@ -794,8 +801,11 @@ const ProductVisualImage = ({ product }) => {
         <img
           src={product.image}
           alt={product.alt || product.title}
+          width={product.width}
+          height={product.height}
           className="product-showcase-img"
           loading="lazy"
+          decoding="async"
         />
       </div>
     </div>
@@ -839,17 +849,17 @@ const testimonialVideos = [
   {
     id: 'mc-video-1',
     src: 'https://www.youtube.com/embed/iG6jNMQVZn4?mute=1&loop=1&playlist=iG6jNMQVZn4&controls=1&showinfo=0&rel=0&modestbranding=1&start=6',
-    title: 'Video 1',
+    title: 'MentorCrew Customer Testimonial Video 1',
   },
   {
     id: 'mc-video-2',
     src: 'https://www.youtube.com/embed/fpjq7rZ9N0M?controls=1&showinfo=0&rel=0&modestbranding=1',
-    title: 'Video 2',
+    title: 'MentorCrew Customer Testimonial Video 2',
   },
   {
     id: 'mc-video-3',
     src: 'https://www.youtube.com/embed/PQ03xR_Hvlk?mute=1&loop=1&playlist=PQ03xR_Hvlk&controls=1&showinfo=0&rel=0&modestbranding=1&start=6',
-    title: 'Video 3',
+    title: 'MentorCrew Customer Testimonial Video 3',
   },
 ];
 
@@ -1158,7 +1168,7 @@ const ModernLandingPage = ({ entranceStage = 'completed', onVideoStarted }) => {
   };
 
   return (
-    <div className="modern-landing">
+    <main className="modern-landing">
       <section className="hero-section">
 
         <video
@@ -1224,7 +1234,7 @@ const ModernLandingPage = ({ entranceStage = 'completed', onVideoStarted }) => {
             className="hero-explore-btn"
           >
             <span>Explore Our Solutions</span>
-            <ArrowRight size={20} />
+            <ArrowRight size={20} aria-hidden="true" />
           </a>
 
         </div>
@@ -1334,12 +1344,12 @@ const ModernLandingPage = ({ entranceStage = 'completed', onVideoStarted }) => {
                         {product.ctaLink.startsWith('http') ? (
                           <a href={product.ctaLink} target="_blank" rel="noopener noreferrer" className="product-cta-button">
                             <span>{product.ctaText}</span>
-                            <ArrowRight size={16} />
+                            <ArrowRight size={16} aria-hidden="true" />
                           </a>
                         ) : (
                           <Link to={product.ctaLink} className="product-cta-button">
                             <span>{product.ctaText}</span>
-                            <ArrowRight size={16} />
+                            <ArrowRight size={16} aria-hidden="true" />
                           </Link>
                         )}
                       </div>
@@ -1372,12 +1382,12 @@ const ModernLandingPage = ({ entranceStage = 'completed', onVideoStarted }) => {
                         {product.ctaLink.startsWith('http') ? (
                           <a href={product.ctaLink} target="_blank" rel="noopener noreferrer" className="product-cta-button">
                             <span>{product.ctaText}</span>
-                            <ArrowRight size={16} />
+                            <ArrowRight size={16} aria-hidden="true" />
                           </a>
                         ) : (
                           <Link to={product.ctaLink} className="product-cta-button">
                             <span>{product.ctaText}</span>
-                            <ArrowRight size={16} />
+                            <ArrowRight size={16} aria-hidden="true" />
                           </Link>
                         )}
                       </div>
@@ -1393,43 +1403,61 @@ const ModernLandingPage = ({ entranceStage = 'completed', onVideoStarted }) => {
         </div>
       </section>
 
-      {/* 5. OUR IMPACT (RESTORED STATS SECTION) */}
+      {/* 5. MENTORCREW CONVOCATION & PODCAST */}
+      <section className="convocation-section" id="convocation">
+        <div className="section-container" style={{ maxWidth: 1200, margin: '0 auto', padding: '0 1.5rem' }}>
+          <div className="convocation-grid">
+            <div className="convocation-left">
+              <img
+                src="/logoRRR.png"
+                alt="MentorCrew — Empowering Talent Through Mentorship"
+                width={641}
+                height={267}
+                loading="lazy"
+                decoding="async"
+                className="convocation-logo"
+              />
+              <p className="convocation-logo-desc">
+                Empowering talent through meaningful mentorship, industry-focused learning and career opportunities.
+              </p>
+            </div>
+            <div className="convocation-right">
+              <div className="convocation-video-wrap">
+                <iframe
+                  src="https://www.youtube.com/embed/jwX4XdGvqWI?controls=1&showinfo=0&rel=0&modestbranding=1"
+                  title="MC Conversations Podcast"
+                  loading="lazy"
+                  frameBorder="0"
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="convocation-iframe"
+                />
+              </div>
+              <p className="convocation-video-desc">
+                Real conversations. Industry perspectives. Inspiring stories that connect people, ideas and opportunities.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. OUR IMPACT */}
       <section className="stats-ribbon-section" id="our-impact" ref={statsRef}>
         <div className="section-container">
-          <div className={`stats-header stats-reveal-header ${statsVisible ? 'is-visible' : ''}`}>
+          <div className="stats-header stats-reveal-header is-visible">
             <span className="stats-badge">Our Impact</span>
-            <h2 className="stats-title" aria-label="Experience Learning Opportunity Growth">
-              <span className="sr-only">Experience+ Learning Opportunity Growth</span>
-              <RotatingText
-                texts={['Experience', 'Learning', 'Opportunity', 'Growth']}
-                rotationInterval={2500}
-                staggerDuration={0.025}
-                staggerFrom="last"
-                mainClassName="stats-rotating-container"
-                elementLevelClassName="stats-rotating-word"
-              />
-            </h2>
+            <ImpactHeadline isVisible={statsVisible} />
           </div>
 
           <div className="stats-ribbons-grid">
             {stats.map((stat, index) => (
               <div
                 key={index}
-                className={`stat-ribbon-card stats-reveal-card stats-card-delay-${index} ${statsVisible ? 'is-visible' : ''
-                  }`}
+                className="stat-ribbon-card is-visible"
               >
                 <div className="stat-ribbon-accent" />
                 <div className="stat-number-wrapper">
-                  <CountUp
-                    key={`${stat.label}-${statsVisible}`}
-                    from={0}
-                    to={stat.value}
-                    separator=","
-                    direction="up"
-                    duration={2}
-                    startWhen={statsVisible}
-                    className="stat-number"
-                  />
+                  <span className="stat-number">{stat.value}</span>
                   {stat.suffix && <span className="stat-suffix">{stat.suffix}</span>}
                 </div>
                 <span className="stat-label">{stat.label}</span>
@@ -1439,7 +1467,7 @@ const ModernLandingPage = ({ entranceStage = 'completed', onVideoStarted }) => {
         </div>
       </section>
 
-      {/* 6. WHY WE LOVE WHAT WE DO (RESTORED TESTIMONIAL VIDEO CAROUSEL) */}
+      {/* 7. WHY WE LOVE WHAT WE DO (TESTIMONIAL VIDEO CAROUSEL) */}
       <section className="love-section" id="why-we-love" ref={loveSectionRef}>
         <h2 className={`love-title love-reveal-title ${loveSectionVisible ? 'is-visible' : 'is-hidden'}`}>
           Why we{" "}
@@ -1455,6 +1483,21 @@ const ModernLandingPage = ({ entranceStage = 'completed', onVideoStarted }) => {
           </span>{" "}
           what we do
         </h2>
+
+        <div
+          className={`love-subtitle love-reveal-title ${loveSectionVisible ? 'is-visible' : 'is-hidden'}`}
+          style={{
+            fontSize: '1.45rem',
+            fontWeight: 600,
+            textAlign: 'center',
+            color: '#073763',
+            marginTop: '-1.5rem',
+            marginBottom: '2.5rem',
+            letterSpacing: '-0.01em',
+          }}
+        >
+          — Here From Our Customers
+        </div>
 
         <div className={`video-carousel-container love-reveal-carousel ${loveSectionVisible ? 'is-visible' : 'is-hidden'}`}>
           <div
@@ -1489,6 +1532,7 @@ const ModernLandingPage = ({ entranceStage = 'completed', onVideoStarted }) => {
                       <iframe
                         src={video.src}
                         title={video.title}
+                        loading="lazy"
                         frameBorder="0"
                         allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowFullScreen
@@ -1542,7 +1586,7 @@ const ModernLandingPage = ({ entranceStage = 'completed', onVideoStarted }) => {
         </div>
       </section>
       */}
-    </div>
+    </main>
   );
 };
 

@@ -81,7 +81,7 @@ const SaveethaPosterPopup = () => {
       onClick={handleClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Promotional announcement: Saveetha Poster"
+      aria-label="Promotional announcement: Saveetha MDP Masterclass Sign Up"
     >
       <button
         ref={closeButtonRef}
@@ -97,12 +97,20 @@ const SaveethaPosterPopup = () => {
         className="saveetha-poster-container"
         onClick={(e) => e.stopPropagation()}
       >
-        <img
-          src="/saveetha%20poster.jpeg"
-          alt="MentorCrew Saveetha Promotional Announcement"
-          className="saveetha-poster-img"
-          loading="eager"
-        />
+        <a
+          href="https://docs.google.com/forms/d/1_Jax8d7P79m5hc10pvoLv9B1DHsgS4zn2JJmrJesSec/edit"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="saveetha-poster-link"
+          aria-label="Open Saveetha MDP Masterclass registration form"
+        >
+          <img
+            src="/SEC_MDP_Poster2_SignUp.webp"
+            alt="Saveetha Engineering College & MentorCrew MDP Masterclass — Click to Sign Up"
+            className="saveetha-poster-img"
+            loading="eager"
+          />
+        </a>
       </div>
     </div>
   );

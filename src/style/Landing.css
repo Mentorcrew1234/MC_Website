@@ -444,7 +444,7 @@
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.24;
-  color: #073763;
+  color: #041E3A;
   margin: 0 0 1.4rem 0;
   max-width: 100%;
   text-align: left;
@@ -481,13 +481,20 @@
 .hero-tagline-block-1,
 .hero-tagline-line-1 {
   display: block;
-  color: #073763;
+  color: #041E3A;
 }
 
 .hero-tagline-block-2,
 .hero-tagline-line-2 {
   display: block;
   margin-top: 0.14em;
+}
+
+@media (max-width: 1024px) {
+  .hero-tagline-block,
+  .hero-tagline-line {
+    white-space: normal;
+  }
 }
 
 @media (max-width: 768px) {
@@ -503,23 +510,18 @@
 }
 
 .hero-tagline-navy {
-  color: #073763;
+  color: #041E3A;
 }
 
 .hero-tagline-accent {
-  background: linear-gradient(135deg, #0878E8 0%, #12B8C4 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  color: #0878E8;
+  color: #073763;
   font-weight: 800;
-  display: inline-block;
-  filter: drop-shadow(0 2px 8px rgba(8, 120, 232, 0.16));
+  display: inline;
 }
 
 .hero-typing-cursor {
   display: inline-block;
-  color: #12B8C4;
+  color: #073763;
   font-weight: 300;
   margin-left: 2px;
   animation: heroCursorBlink 0.75s ease-in-out infinite;
@@ -4976,7 +4978,7 @@ max-width: 760px;
 }
 
 /* ==========================================================================
-   Our Impact - React Bits RotatingText Component Styles
+   Our Impact - Word-by-Word Typing Styles
    ========================================================================== */
 .sr-only {
   position: absolute;
@@ -4991,6 +4993,7 @@ max-width: 760px;
 }
 
 .stats-title {
+  position: relative;
   font-size: 2.25rem;
   font-weight: 700;
   color: #0b1f3a;
@@ -5002,21 +5005,35 @@ max-width: 760px;
   justify-content: center;
 }
 
-.stats-rotating-container {
-  display: inline-flex;
+.stats-title-reservation {
+  display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
-  overflow: hidden;
-  height: 1.35em;
-  line-height: 1.35;
-  vertical-align: middle;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  visibility: hidden;
+  user-select: none;
+  pointer-events: none;
 }
 
-.stats-rotating-inner {
-  display: inline-flex;
+.stats-title-live {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  pointer-events: none;
+}
+
+.stats-title-sep {
+  color: #0284c7;
+  font-weight: 400;
+  opacity: 0.7;
 }
 
 .stats-rotating-word {
@@ -5030,8 +5047,126 @@ max-width: 760px;
   filter: drop-shadow(0 2px 8px rgba(0, 159, 227, 0.16));
 }
 
+.stats-typing-cursor {
+  display: inline-block;
+  color: #0284c7;
+  font-weight: 300;
+  margin-left: 2px;
+  animation: heroCursorBlink 0.75s ease-in-out infinite;
+  -webkit-text-fill-color: #0284c7;
+}
+
+.stats-typing-cursor.is-idle {
+  opacity: 0.4;
+  animation: heroCursorBlink 1.2s ease-in-out infinite;
+}
+
 @media (max-width: 768px) {
   .stats-title {
-    font-size: 1.75rem;
+    font-size: 1.35rem;
+  }
+  .stats-title-reservation,
+  .stats-title-live {
+    gap: 0.35rem 0.5rem;
+  }
+}
+
+/* =========================================================
+   MENTORCREW CONVOCATION SECTION
+   ========================================================= */
+
+.convocation-section {
+  padding: 3.5rem 0;
+  background: transparent;
+}
+
+.convocation-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.convocation-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.convocation-logo {
+  max-width: 380px;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 1.25rem;
+}
+
+.convocation-logo-desc {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #334155;
+  font-weight: 500;
+  max-width: 380px;
+  margin: 0;
+  text-align: center;
+}
+
+.convocation-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.convocation-video-wrap {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(7, 55, 99, 0.08);
+}
+
+.convocation-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.convocation-video-desc {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #64748b;
+  font-weight: 400;
+  max-width: 640px;
+  width: 100%;
+  margin: 1rem 0 0;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .convocation-section {
+    padding: 2.25rem 0;
+  }
+  .convocation-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .convocation-logo {
+    max-width: 270px;
+    margin-bottom: 1rem;
+  }
+  .convocation-logo-desc {
+    font-size: 0.98rem;
+    max-width: 320px;
+  }
+  .convocation-video-desc {
+    font-size: 0.92rem;
+    margin-top: 0.75rem;
+    max-width: 90%;
   }
 }

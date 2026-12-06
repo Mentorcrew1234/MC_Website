@@ -1,0 +1,149 @@
+/* =========================================================
+   MENTORCREW PRODUCTS — MINIMAL TWO-COLUMN COMING SOON
+   ========================================================= */
+
+.coming-soon-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 160px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(3.5rem, 6vw, 6rem) clamp(1.5rem, 5vw, 4rem);
+  background:
+    radial-gradient(ellipse 65% 45% at 15% 20%, rgba(8, 168, 232, 0.08) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 40% at 85% 80%, rgba(22, 139, 235, 0.07) 0%, transparent 60%),
+    linear-gradient(180deg, #ddecf7 0%, #e6f1fa 35%, #f0f7fd 70%, #ffffff 100%);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.coming-soon-container {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 4vw, 4.5rem);
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================================
+   LEFT COLUMN — COBALT SPRITE ANIMATION ONLY
+   ========================================================= */
+
+.coming-soon-animation-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.sprite-viewport {
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 1;
+  position: relative;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  overflow: visible;
+}
+
+/* =========================================================
+   RIGHT COLUMN — HEADING & DESCRIPTION ONLY
+   ========================================================= */
+
+.coming-soon-text-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.coming-soon-heading {
+  font-size: clamp(2.4rem, 4.2vw, 3.8rem);
+  font-weight: 800;
+  color: #102747;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin: 0 0 1.5rem;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #009fe3 0%, #00c5d8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline;
+}
+
+.coming-soon-description {
+  font-size: clamp(1.05rem, 1.3vw, 1.22rem);
+  line-height: 1.75;
+  color: #475569;
+  margin: 0;
+  max-width: 580px;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN (TABLET & MOBILE)
+   ========================================================= */
+
+@media (max-width: 992px) {
+  .coming-soon-container {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .coming-soon-animation-col {
+    order: 1;
+  }
+
+  .coming-soon-text-col {
+    order: 2;
+    align-items: center;
+    text-align: center;
+  }
+
+  .sprite-viewport {
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .coming-soon-description {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .coming-soon-wrapper {
+    padding: 2.75rem 1.25rem 4rem;
+  }
+
+  .sprite-viewport {
+    max-width: 320px;
+    border-radius: 0 !important;
+  }
+
+  .coming-soon-heading {
+    font-size: 2.2rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .coming-soon-description {
+    font-size: 1.02rem;
+    line-height: 1.65;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .sprite-viewport {
+    transition: none !important;
+  }
+}
